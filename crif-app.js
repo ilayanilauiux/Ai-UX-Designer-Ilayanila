@@ -42,7 +42,7 @@
   var SB = '<div class="cx-sb"><span>9:41</span><i><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2.1 0 4 .8 5.5 2.1l1.2-1.3A9.6 9.6 0 0 0 7.5.4 9.6 9.6 0 0 0 .8 3l1.2 1.3a7.8 7.8 0 0 1 5.5-2.1zm0 3.6c1.1 0 2.1.4 2.9 1.1l1.2-1.3a6 6 0 0 0-8.2 0l1.2 1.3c.8-.7 1.8-1.1 2.9-1.1zm0 3.5L9 7.8a2.2 2.2 0 0 0-3 0z"/></svg><svg viewBox="0 0 25 11"><rect x=".5" y=".5" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="7" rx="1.6"/><rect x="23" y="3.5" width="1.6" height="4" rx=".8" opacity=".4"/></svg></i></div>';
 
   /* institution avatars use initials and brand colour only (no logos) */
-  var BK = { HDFC: ["#004C8F", "HDFC"], ICICI: ["#B02A30", "ICICI"], SBI: ["#22409A", "SBI"], AXIS: ["#97144D", "AXIS"], BOB: ["#E8591A", "BOB"], KOTAK: ["#D7141A", "KMB"], PNB: ["#A2195B", "PNB"], CANARA: ["#0091D5", "CNRB"], AU: ["#E07000", "AU"], BAJAJ: ["#005DAC", "BJF"], FED: ["#1B3C87", "FED"], IDFC: ["#9C1D26", "IDFC"], LOMB: ["#B02A30", "ICICI"] };
+  var BK = { HDFC: ["#004C8F", "HDFC"], ICICI: ["#B02A30", "ICICI"], SBI: ["#22409A", "SBI"], AXIS: ["#97144D", "AXIS"], BOB: ["#C2410C", "BOB"], KOTAK: ["#C8102E", "KMB"], PNB: ["#A2195B", "PNB"], CANARA: ["#0369A1", "CNRB"], AU: ["#B45309", "AU"], BAJAJ: ["#005DAC", "BJF"], FED: ["#1B3C87", "FED"], IDFC: ["#9C1D26", "IDFC"], LOMB: ["#B02A30", "ICICI"] };
   var bank = function (k, cls) { var b = BK[k] || BK.HDFC; return '<span class="cx-bank ' + (cls || "") + '" style="--c:' + b[0] + '" aria-hidden="true">' + b[1] + "</span>"; };
   var kv = function (rows) { return rows.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join(""); };
 
@@ -52,8 +52,12 @@
     return '<div class="cx-bar"><h4>' + title + '</h4><span class="cx-ibtn dot">' + I.bell + "</span></div>";
   };
   var nav = function (on) {
-    var it = [["home", "Home", I.home], ["accounts", "Accounts", I.wallet], ["consents", "Consents", I.shield], ["profile", "Profile", I.user]];
-    return '<nav class="cx-nav">' + it.map(function (x) { return '<span data-go="' + x[0] + '" class="' + (x[0] === on ? "on" : "") + '">' + x[2] + "<span>" + x[1] + "</span></span>"; }).join("") + "</nav>";
+    var it = [["home", "Home", I.home], ["accounts", "Accounts", I.wallet], ["+"], ["consents", "Consents", I.shield], ["profile", "Profile", I.user]];
+    return '<nav class="cx-nav" aria-label="App navigation">' + it.map(function (x) {
+      if (x[0] === "+") return '<span class="cx-nav-c" data-go="selectBank" role="button" tabindex="0" aria-label="Link account"><i>' + I.plus + "</i></span>";
+      var cur = x[0] === on;
+      return '<span data-go="' + x[0] + '" class="' + (cur ? "on" : "") + '"' + (cur ? ' aria-current="page"' : "") + ">" + x[2] + "<span>" + x[1] + "</span></span>";
+    }).join("") + "</nav>";
   };
 
   var S = {};
@@ -62,7 +66,7 @@
       '<div class="cx-scroll">' +
       '<div class="cx-hcard"><div class="top"><span>Total net worth</span><span class="vua">' + I.shield.replace("<svg", '<svg style="width:12px;height:12px"') + "VUA verified</span></div>" +
       '<p class="amt" data-count="13423">₹ 13,423<small>.00</small></p>' +
-      '<div class="alloc"><i style="--w:25%;--c:#7DB3FF"></i><i style="--w:25%;--c:#FF9A3D"></i><i style="--w:25%;--c:#4ADE80"></i><i style="--w:25%;--c:#C4B5FD"></i></div>' +
+      '<div class="alloc"><i style="--w:25%;--c:#A5B4FC"></i><i style="--w:25%;--c:#C6F135"></i><i style="--w:25%;--c:#34D399"></i><i style="--w:25%;--c:#F472B6"></i></div>' +
       '<div class="ft"><span>Updated 03/01/22, 23:11</span><span class="rf">' + I.refresh + "Refresh</span></div></div>" +
       '<div class="cx-qa">' +
       '<span data-go="selectBank"><span class="cx-ic">' + I.plus + "</span>Link</span>" +
@@ -74,7 +78,7 @@
       '<div class="tags"><span>Last 4 months</span><span>2 accounts</span><span>Data life 15 days</span></div>' +
       '<div class="b"><span class="cx-btn sm ghost">Deny</span><span class="cx-btn sm" data-go="selfConsent">Review request</span></div></div>' +
       '<p class="cx-h">Your assets</p><div class="cx-card cx-alist">' +
-      [["Deposits", I.safe, "#7DB3FF", "2 accounts"], ["Mutual funds", I.trend, "#FF9A3D", "1 folio"], ["Insurance", I.umb, "#4ADE80", "1 policy"], ["Equity", I.pie, "#C4B5FD", "1 demat"]].map(function (a) {
+      [["Deposits", I.safe, "#A5B4FC", "2 accounts"], ["Mutual funds", I.trend, "#C6F135", "1 folio"], ["Insurance", I.umb, "#34D399", "1 policy"], ["Equity", I.pie, "#F472B6", "1 demat"]].map(function (a) {
         return '<div class="ar"><span class="ai" style="--c:' + a[2] + '">' + a[1] + '</span><span class="l"><b>' + a[0] + "</b><small>" + a[3] + '</small></span><span class="v">₹ 50,000<small>25%</small></span></div>';
       }).join("") + "</div></div>" + nav("home");
   };
@@ -88,7 +92,7 @@
       '<div class="ref"><span>Refreshed 21/03/22, 23:00</span><span>' + I.refresh + "Refresh</span></div></div>" +
       '<div class="cx-card cx-acc"><div class="top">' + bank("SBI") + '<span class="l"><b>State Bank of India</b><small>Savings · •••• 4212</small></span><span class="cx-pill active">Linked</span></div>' +
       '<div class="cx-lock"><span>Balance hidden until you approve sharing</span><b data-go="selfConsent">Approve</b></div></div>' +
-      "</div>" + '<span class="cx-fab" data-go="selectBank" aria-label="Link account">' + I.plus + "</span>" + nav("accounts");
+      "</div>" + nav("accounts");
   };
   S.details = function () {
     var tx = [["Wallet top-up", "22/03/22, 22:10", "− ₹ 1,000.00", "down"], ["Refund received", "22/03/22, 22:10", "+ ₹ 1,000.00", "up"], ["Card payment", "21/03/22, 18:42", "− ₹ 1,260.00", "down"], ["Salary credit", "20/03/22, 09:15", "+ ₹ 4,500.00", "up"]];
@@ -168,10 +172,10 @@
     return bar("Timeline", { back: "consents" }) + '<div class="cx-scroll">' +
       '<div class="cx-card cx-con" style="margin-top:0"><div class="hd">' + bank("LOMB") + '<span class="who"><b>ICICI Lombard</b><small>Wealth management</small></span><span class="cx-pill paused">Paused</span></div></div>' +
       '<ol class="cx-tl">' +
-      tlItem(I.pause, "#0B5CB8", "#EFF5FC", "You paused this consent", "PIN verified · sharing is held", "02/04/22, 10:20") +
-      tlItem(I.doc, "#EA7A0C", "#FFF2E5", "Data shared", "Last 4 months · HDFC Savings", "24/03/22, 06:00") +
-      tlItem(I.check, "#16A34A", "#E8F7EE", "Consent approved", "PIN verified · 2 accounts", "23/03/22, 23:15") +
-      tlItem(I.link, "#003B79", "#EFF5FC", "Account linked", "HDFC Current · •••• 0329", "23/03/22, 23:12") +
+      tlItem(I.pause, "#4F46E5", "#EEF0FF", "You paused this consent", "PIN verified · sharing is held", "02/04/22, 10:20") +
+      tlItem(I.doc, "#D97706", "#FEF3C7", "Data shared", "Last 4 months · HDFC Savings", "24/03/22, 06:00") +
+      tlItem(I.check, "#047857", "#D1FAE5", "Consent approved", "PIN verified · 2 accounts", "23/03/22, 23:15") +
+      tlItem(I.link, "#312E81", "#EEF0FF", "Account linked", "HDFC Current · •••• 0329", "23/03/22, 23:12") +
       "</ol></div>" + nav("consents");
   };
   S.profile = function () {
@@ -185,7 +189,7 @@
   S.empty = function () {
     return bar("Accounts") + '<div class="cx-scroll">' +
       '<div class="cx-seg"><span data-go="accounts">Linked · 04</span><span class="on">Delinked</span></div>' +
-      '<div class="cx-empty"><svg viewBox="0 0 160 120" width="170" height="128" aria-hidden="true"><circle cx="80" cy="62" r="54" fill="#EFF5FC"/><rect x="44" y="42" width="72" height="50" rx="12" fill="#fff" stroke="#E7EDF5" stroke-width="2"/><path d="M58 60h30M58 72h20" stroke="#B0CEED" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="40" r="15" fill="#FF7D00"/><path d="M106 40h12M112 34v12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>' +
+      '<div class="cx-empty"><svg viewBox="0 0 160 120" width="170" height="128" aria-hidden="true"><circle cx="80" cy="62" r="54" fill="#EEF0FF"/><rect x="44" y="42" width="72" height="50" rx="12" fill="#fff" stroke="#E7EDF5" stroke-width="2"/><path d="M58 60h30M58 72h20" stroke="#C7D2FE" stroke-width="5" stroke-linecap="round"/><circle cx="112" cy="40" r="15" fill="#C6F135"/><path d="M106 40h12M112 34v12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>' +
       '<b>No delinked accounts</b><p>Accounts you delink show up here, so you can relink them in one tap.</p><span class="cx-btn" data-go="selectBank" style="width:200px;margin-top:8px">Link an account</span></div>' +
       "</div>" + nav("accounts");
   };
@@ -232,8 +236,8 @@
       '<div class="hash"><span>a3f9</span><span>7c21</span><span>e08b</span><span>41d6</span><span>9f0a</span><span>c7e3</span></div></div>';
     return '<div class="ob-stack ben"><div class="ob-c back1"></div>' +
       '<div class="ob-c front nw"><div class="top"><span>Total net worth</span><span class="cx-pill active">4 accounts</span></div><p class="amt">₹ 13,423<small>.00</small></p>' +
-      '<div class="alloc"><i style="--w:25%;--c:#4D8DFF"></i><i style="--w:25%;--c:#FF7D00"></i><i style="--w:25%;--c:#22C55E"></i><i style="--w:25%;--c:#A78BFA"></i></div>' +
-      '<div class="leg"><span><i style="--c:#4D8DFF"></i>Deposits</span><span><i style="--c:#FF7D00"></i>Funds</span><span><i style="--c:#22C55E"></i>Insurance</span><span><i style="--c:#A78BFA"></i>Equity</span></div></div></div>';
+      '<div class="alloc"><i style="--w:25%;--c:#818CF8"></i><i style="--w:25%;--c:#C6F135"></i><i style="--w:25%;--c:#10B981"></i><i style="--w:25%;--c:#F472B6"></i></div>' +
+      '<div class="leg"><span><i style="--c:#818CF8"></i>Deposits</span><span><i style="--c:#C6F135"></i>Funds</span><span><i style="--c:#10B981"></i>Insurance</span><span><i style="--c:#F472B6"></i>Equity</span></div></div></div>';
   };
   S.onboarding = function (i) {
     i = i || 0;
