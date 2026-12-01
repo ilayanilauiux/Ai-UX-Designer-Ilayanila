@@ -8,9 +8,9 @@
 <meta name="description" content="Designing a consent-first Account Aggregator app where every permission is visible, reversible and auditable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=lang1">
-<link rel="stylesheet" href="./crif-app.css?v=1">
+<link rel="stylesheet" href="./crif-app.css?v=4">
 <script>
   try {
     if (null === "light") document.documentElement.setAttribute("data-theme", "light");
@@ -1400,21 +1400,30 @@ body.cs::before {
 <main>
 
 <section id="context">
-  <div class="wrap two">
-    <div>
-      <h2>The context</h2>
+  <div class="wrap">
+    <div class="ctx-top">
+      <div>
+        <h2>The context</h2>
+        <p class="lead">Under India's Account Aggregator framework, people share financial data between institutions only with explicit consent they can give, pause or revoke at any time.</p>
+        <p>The framework is sound. The product problem is that "consent" is a legal object with a lifecycle, and most users have no mental model for it.</p>
+      </div>
+      <figure class="ctx-viz" aria-hidden="true">
+        <div class="cv-head"><span class="cv-dot"></span><b>Consent</b><small>a legal object with a lifecycle</small></div>
+        <div class="cv-track">
+          <span class="cv-st g"><i></i>Give</span><span class="cv-ln"></span>
+          <span class="cv-st b"><i></i>Pause</span><span class="cv-ln"></span>
+          <span class="cv-st r"><i></i>Revoke</span>
+        </div>
+        <ul class="cv-log">
+          <li><span>23/03 23:15</span>Consent given · PIN</li>
+          <li><span>02/04 10:20</span>Consent paused · PIN</li>
+          <li><span>09/04 08:02</span>Consent revoked · PIN</li>
+        </ul>
+        <figcaption>Every change is explicit, reversible and logged.</figcaption>
+      </figure>
     </div>
-    <div>
-      <p class="lead">Under India's Account Aggregator framework, people share financial data between institutions only with explicit consent they can give, pause or revoke at any time.</p>
-      <p>The framework is sound. The product problem is that "consent" is a legal object with a lifecycle, and most users have no mental model for it.</p>
-      <h3 style="margin-top:32px">Constraints I designed within</h3>
-      <ul style="margin-left:20px">
-        <li><b>Regulatory:</b> consent must be explicit, specific, and revocable; every change needs an audit trail.</li>
-        <li><b>Security:</b> sensitive actions need re-authentication (OTP and PIN).</li>
-        <li><b>Ecosystem:</b> dozens of banks, insurers and fund houses, each with different account types and discovery behaviour.</li>
-        <li><b>Scope:</b> a 0-to-1 mobile app for iOS and Android, designed inside DreamOrbit’s fintech practice.</li>
-      </ul>
-    </div>
+    <h3 class="ctx-h">Constraints I designed within</h3>
+    <ul class="ctx-cons"><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p><b>Regulatory:</b> consent must be explicit, specific, and revocable; every change needs an audit trail.</p></li><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><p><b>Security:</b> sensitive actions need re-authentication (OTP and PIN).</p></li><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6h7M6 8.5v7M18 8.5v7M8.5 18h7"/></svg></span><p><b>Ecosystem:</b> dozens of banks, insurers and fund houses, each with different account types and discovery behaviour.</p></li><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><p><b>Scope:</b> a 0-to-1 mobile app for iOS and Android, designed inside DreamOrbit’s fintech practice.</p></li></ul>
   </div>
 </section>
 
@@ -1866,11 +1875,21 @@ body.cs::before {
   <div class="wrap">
     <h2>A design system built for handoff</h2>
     <p class="lead narrow">Every component was specified to the pixel so engineering could build without guessing.</p>
-    <div class="rows">
-      <div class="row"><b>Typography</b><p>Roboto. Page title 14 Regular, Title 2 16 Bold, Body 1 14 Regular, Body 2 12 Regular. Weights: Bold, Medium, Regular, Light.</p></div>
-      <div class="row"><b>Colour</b><p>Primary #003B79. Secondary #FF7D00, #B0CEED, #E3F1FF, #FFFFFF. Greys #010D1A, #5F5F5F, #717274, #C4C4C4. Status: success #20AB4C, error #EC1111, action #EC7D11. Light and dark tint scales for primary and secondary, plus linear gradients.</p></div>
-      <div class="row"><b>Components</b><p>Primary CTA 342×56, radius 14, 16px bold. Secondary CTA (light and disabled #7E7E7E). Segmented control 342×46. FAB 65px with 24px icon. Consent card 342×216, radius 10, 1px #E3F1FF border. Bank row 342×56. Bottom nav 390×68. Toasts 350×48 for success, error and action.</p></div>
-      <div class="row"><b>Assets</b><p>18 custom fintech icons, eight bank logo tiles (HDFC, ICICI, SBI, Axis, BOB, Kotak, PNB, Canara) at 53×53, and three custom illustrations for 404, connection lost and maintenance.</p></div>
+    <div class="rows ds-bento">
+      <div class="row ds-t"><b>Typography</b><div class="ds-viz ds-type" aria-hidden="true"><span class="ds-aa">Aa</span><ul>
+<li><span style="font-size:16px;font-weight:700">Title 2</span><em>16 · Bold</em></li>
+<li><span style="font-size:14px">Page title</span><em>14 · Regular</em></li>
+<li><span style="font-size:14px">Body 1</span><em>14 · Regular</em></li>
+<li><span style="font-size:12px">Body 2</span><em>12 · Regular</em></li></ul></div><p>Roboto. Page title 14 Regular, Title 2 16 Bold, Body 1 14 Regular, Body 2 12 Regular. Weights: Bold, Medium, Regular, Light.</p></div>
+      <div class="row ds-c"><b>Colour</b><div class="ds-viz ds-col" aria-hidden="true"><div class="ds-grp"><small>Primary · Secondary</small><ul><li><i style="--c:#003B79"></i><span>003B79</span></li><li><i style="--c:#FF7D00"></i><span>FF7D00</span></li><li><i style="--c:#B0CEED"></i><span>B0CEED</span></li><li><i style="--c:#E3F1FF"></i><span>E3F1FF</span></li></ul></div><div class="ds-grp"><small>Greys</small><ul><li><i style="--c:#010D1A"></i><span>010D1A</span></li><li><i style="--c:#5F5F5F"></i><span>5F5F5F</span></li><li><i style="--c:#717274"></i><span>717274</span></li><li><i style="--c:#C4C4C4"></i><span>C4C4C4</span></li></ul></div><div class="ds-grp"><small>Status</small><ul><li><i style="--c:#20AB4C"></i><span>20AB4C</span></li><li><i style="--c:#EC1111"></i><span>EC1111</span></li><li><i style="--c:#EC7D11"></i><span>EC7D11</span></li></ul></div></div><p>Primary #003B79. Secondary #FF7D00, #B0CEED, #E3F1FF, #FFFFFF. Greys #010D1A, #5F5F5F, #717274, #C4C4C4. Status: success #20AB4C, error #EC1111, action #EC7D11. Light and dark tint scales for primary and secondary, plus linear gradients.</p></div>
+      <div class="row ds-m"><b>Components</b><div class="ds-viz ds-cmp" aria-hidden="true">
+<div class="ds-spec"><span class="ds-cta">Continue</span><em>342 × 56 · r14</em></div>
+<div class="ds-spec"><span class="ds-seg"><i class="on">Active</i><i>Paused</i></span><em>342 × 46</em></div>
+<div class="ds-spec"><span class="ds-toast"><i></i>Consent approved</span><em>350 × 48</em></div>
+<div class="ds-spec"><span class="ds-fab">+</span><em>FAB 65</em></div></div><p>Primary CTA 342×56, radius 14, 16px bold. Secondary CTA (light and disabled #7E7E7E). Segmented control 342×46. FAB 65px with 24px icon. Consent card 342×216, radius 10, 1px #E3F1FF border. Bank row 342×56. Bottom nav 390×68. Toasts 350×48 for success, error and action.</p></div>
+      <div class="row ds-a"><b>Assets</b><div class="ds-viz ds-ast" aria-hidden="true">
+<div class="ds-num"><b data-cnt="18">18</b><small>icons</small></div><div class="ds-num"><b data-cnt="8">8</b><small>bank tiles</small></div><div class="ds-num"><b data-cnt="3">3</b><small>illustrations</small></div>
+<div class="ds-tiles"><i style="--c:#004C8F">HDFC</i><i style="--c:#B02A30">ICICI</i><i style="--c:#22409A">SBI</i><i style="--c:#97144D">AXIS</i><i style="--c:#C2410C">BOB</i><i style="--c:#C8102E">KMB</i><i style="--c:#A2195B">PNB</i><i style="--c:#0369A1">CNRB</i></div></div><p>18 custom fintech icons, eight bank logo tiles (HDFC, ICICI, SBI, Axis, BOB, Kotak, PNB, Canara) at 53×53, and three custom illustrations for 404, connection lost and maintenance.</p></div>
     </div>
   </div>
 </section>
@@ -1905,8 +1924,8 @@ body.cs::before {
     <div class="out-h"><h3>The ecosystem it runs in</h3><span>Market context · 31 Mar 2026</span></div>
     <div class="kpis eco">
       <div class="kpi"><b>2.88<em>B</em></b><strong>Accounts enabled</strong><span>Financial accounts able to share data through the framework.</span></div>
-      <div class="kpi"><b>284.6<em>M</em></b><strong>Accounts linked</strong><span>Linked by users, up from about 80K in January 2022.</span></div>
-      <div class="kpi"><b>60<em>%</em></b><strong>NBFC share</strong><span>Of FY25 completed consents, so lenders are the main requesters.</span></div>
+      <div class="kpi kpi-ring"><b>284.6<em>M</em></b><strong>Accounts linked</strong><span>Linked by users, up from about 80K in January 2022.</span><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" style="--p:9.9"/></svg><small class="ring-l">≈ 10% of enabled</small></div>
+      <div class="kpi kpi-ring"><b>60<em>%</em></b><strong>NBFC share</strong><span>Of FY25 completed consents, so lenders are the main requesters.</span><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" style="--p:60"/></svg><small class="ring-l">of completed consents</small></div>
       <div class="kpi"><b>ISO</b><strong>27001:2013</strong><span>Certified, which is the security promise the interface has to prove.</span></div>
     </div>
     <p class="out-note">Source: Dept. of Financial Services, Sahamati and crifconnect.com. These are ecosystem figures, not CRIF Connect's own.</p>
@@ -2093,7 +2112,7 @@ html[dir="rtl"] .ar, html[dir="rtl"] .brr::after { transform: scaleX(-1) rotate(
   });
 })();
 </script>
-<script src="./crif-app.js?v=1"></script>
+<script src="./crif-app.js?v=4"></script>
 <script src="./case-i18n.js?v=2" defer></script>
 </body>
 </html>
