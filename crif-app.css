@@ -618,3 +618,15 @@ html:not([data-theme="light"]) .cx-scr .cx-con .acts .pri { color: #fff; }
 html:not([data-theme="light"]) .cx-scr .cx-btn.ghost { color: #CFE0FF !important; }
 .cx-scr, .cx-body, .cx-scroll { overflow: clip; }
 .cs .cx-scr .cx-lock b { color: var(--o-ink); }
+/* list spacing (beats the in-screen list reset) */
+.cx-scr .cx-plist { margin-top: 14px; padding: 4px 0; }
+.cx-scr .cx-prof + .cx-plist { margin-top: 16px; }
+.cx-scr .cx-plist li { padding: 13px 16px; gap: 14px; }
+.cx-scr .cx-plist li small { margin-right: 2px; }
+.cx-scr .cx-tl { margin-top: 22px; padding-left: 2px; }
+.cx-scr .cx-tl li { padding-bottom: 20px; }
+.cx-scr .cx-list { padding: 2px 0; }
+.cx-scr .cx-ask .tags { row-gap: 8px; }
+html:not([data-theme="light"]) .cx-root { --err: #FCA5A5; --ok: #34D399; }
+.cx-ok-ic { background: #059669; }
+.cx-scr .cx-plist li > svg, .cx-scr .cx-list li > svg { color: var(--g2); }
