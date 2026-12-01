@@ -8,8 +8,9 @@
 <meta name="description" content="Designing a consent-first Account Aggregator app where every permission is visible, reversible and auditable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=lang1">
+<link rel="stylesheet" href="./crif-app.css?v=5">
 <script>
   try {
     if (null === "light") document.documentElement.setAttribute("data-theme", "light");
@@ -149,10 +150,10 @@ body.cs main { width: min(1120px, calc(100% - (var(--gutter) * 2))); }
 }
 .cover-aurora { position: absolute; inset: -20%; z-index: -3; filter: blur(70px); opacity: 0.9; }
 .cover-aurora i { position: absolute; border-radius: 50%; }
-.cover-aurora i:nth-child(1) { width: 52%; height: 60%; left: 42%; top: 10%; background: #0f4fa8; }
-.cover-aurora i:nth-child(2) { width: 34%; height: 40%; left: 64%; top: 46%; background: #00c46a; opacity: 0.55; }
-.cover-aurora i:nth-child(3) { width: 26%; height: 30%; left: 14%; top: 62%; background: #ff7d00; opacity: 0.28; }
-.cover-aurora i:nth-child(4) { width: 30%; height: 34%; left: 8%; top: 4%; background: #003b79; opacity: 0.7; }
+.cover-aurora i:nth-child(1) { width: 52%; height: 60%; left: 42%; top: 10%; background: #4338CA; }
+.cover-aurora i:nth-child(2) { width: 34%; height: 40%; left: 64%; top: 46%; background: #6366F1; opacity: 0.4; }
+.cover-aurora i:nth-child(3) { width: 26%; height: 30%; left: 14%; top: 62%; background: #312E81; opacity: 0.6; }
+.cover-aurora i:nth-child(4) { width: 30%; height: 34%; left: 8%; top: 4%; background: #1E1B4B; opacity: 0.8; }
 .cover::before {
   content: "";
   position: absolute;
@@ -1379,42 +1380,10 @@ body.cs::before {
         <p class="cover-word">CRIF<span>Connect</span></p>
         <p class="cover-sub">A consent-first way to link accounts and decide who sees your financial data.</p>
       </div>
-      <div class="cover-stage" role="img" aria-label="CRIF Connect home screen with VUA ID, net worth, pending consents, linked accounts, new requests and assets">
-        <span class="cover-orbit o1" aria-hidden="true"></span>
-        <span class="cover-orbit o2" aria-hidden="true"></span>
-        <div class="cover-phone" aria-hidden="true">
-          <div class="ph">
-            <div class="ph-status"><span>9:41</span><i><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2.1 0 4 .8 5.5 2.1l1.2-1.3A9.6 9.6 0 0 0 7.5.4 9.6 9.6 0 0 0 .8 3l1.2 1.3a7.8 7.8 0 0 1 5.5-2.1zm0 3.6c1.1 0 2.1.4 2.9 1.1l1.2-1.3a6 6 0 0 0-8.2 0l1.2 1.3c.8-.7 1.8-1.1 2.9-1.1zm0 3.5L9 7.8a2.2 2.2 0 0 0-3 0z"/></svg><svg viewBox="0 0 25 11"><rect x=".5" y=".5" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="7" rx="1.6"/><rect x="23" y="3.5" width="1.6" height="4" rx=".8" opacity=".4"/></svg></i></div>
-            <p class="ph-top"><span>☰</span><span class="ph-bell"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></span></p>
-            <div class="ph-card">
-              <p class="ph-k">VUA ID · 95XXXXXX@crifconnect</p>
-              <p class="ph-k" style="margin-top:8px">Net worth</p>
-              <p class="ph-v">₹ 13,423.00</p>
-              <div class="ph-card-row"><span class="ph-btn">Link Account</span><small>Last refreshed date<br>03/01/22, 23:11</small></div>
-            </div>
-            <div class="ph-counts"><span>Pending Consents <em>12</em></span><span>Linked Accounts <em>04</em></span></div>
-            <p class="ph-h">New Requests <i>View More</i></p>
-            <div class="ph-req"><b>ICICI Lombard General</b><small>Wealth Management Service</small><i>Accept</i></div>
-            <p class="ph-h">Assets</p>
-            <div class="ph-assets">
-              <span>Deposit<b>₹ 50,000.00</b></span><span>Mutual Funds<b>₹ 50,000.00</b></span>
-              <span>Insurance<b>₹ 50,000.00</b></span><span>Equity shares<b>₹ 50,000.00</b></span>
-            </div>
-            <div class="ph-nav"><span class="on">Home</span><span>Accounts</span><span>Consents</span><span>Profile</span></div>
-          </div>
-        </div>
-        <div class="glass g-vua" aria-hidden="true">
-          <span class="gi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-          <div><b>VUA ID</b><small>95XXXXXX@crifconnect</small></div>
-        </div>
-        <div class="glass g-consent" aria-hidden="true">
-          <span class="gi"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <div><b>Consent approved</b><small>PIN verified</small></div>
-        </div>
-        <div class="glass g-time" aria-hidden="true">
-          <span class="gi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-          <div><b>Timeline updated</b><small>Change logged</small></div>
-        </div>
+      <div class="cover-stage cx-root" aria-label="CRIF Connect home screen: net worth, pending consents, linked accounts, new requests and assets">
+        <div data-cx="home" aria-label="CRIF Connect app, interactive"></div>
+        <div class="cx-float bob f-vua" aria-hidden="true"><img src="./assets/crif/alex.jpg?v=3" alt=""><span><b>VUA ID</b><small>95XXXXXX14@crifconnect</small></span></div>
+        <div class="cx-float bob d2 f-ok" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Consent approved</b><small>PIN verified · in Timeline</small></span></div>
       </div>
       <div class="cover-tags"><span>Consent lifecycle</span><span>Account linking</span><span>Audit timeline</span><span>Design system</span></div>
     </div>
@@ -1431,21 +1400,30 @@ body.cs::before {
 <main>
 
 <section id="context">
-  <div class="wrap two">
-    <div>
-      <h2>The context</h2>
+  <div class="wrap">
+    <div class="ctx-top">
+      <div>
+        <h2>The context</h2>
+        <p class="lead">Under India's Account Aggregator framework, people share financial data between institutions only with explicit consent they can give, pause or revoke at any time.</p>
+        <p>The framework is sound. The product problem is that "consent" is a legal object with a lifecycle, and most users have no mental model for it.</p>
+      </div>
+      <figure class="ctx-viz" aria-hidden="true">
+        <div class="cv-head"><span class="cv-dot"></span><b>Consent</b><small>a legal object with a lifecycle</small></div>
+        <div class="cv-track">
+          <span class="cv-st g"><i></i>Give</span><span class="cv-ln"></span>
+          <span class="cv-st b"><i></i>Pause</span><span class="cv-ln"></span>
+          <span class="cv-st r"><i></i>Revoke</span>
+        </div>
+        <ul class="cv-log">
+          <li><span>23/03 23:15</span>Consent given · PIN</li>
+          <li><span>02/04 10:20</span>Consent paused · PIN</li>
+          <li><span>09/04 08:02</span>Consent revoked · PIN</li>
+        </ul>
+        <figcaption>Every change is explicit, reversible and logged.</figcaption>
+      </figure>
     </div>
-    <div>
-      <p class="lead">Under India's Account Aggregator framework, people share financial data between institutions only with explicit consent they can give, pause or revoke at any time.</p>
-      <p>The framework is sound. The product problem is that "consent" is a legal object with a lifecycle, and most users have no mental model for it.</p>
-      <h3 style="margin-top:32px">Constraints I designed within</h3>
-      <ul style="margin-left:20px">
-        <li><b>Regulatory:</b> consent must be explicit, specific, and revocable; every change needs an audit trail.</li>
-        <li><b>Security:</b> sensitive actions need re-authentication (OTP and PIN).</li>
-        <li><b>Ecosystem:</b> dozens of banks, insurers and fund houses, each with different account types and discovery behaviour.</li>
-        <li><b>Scope:</b> a 0-to-1 mobile app for iOS and Android, designed inside DreamOrbit’s fintech practice.</li>
-      </ul>
-    </div>
+    <h3 class="ctx-h">Constraints I designed within</h3>
+    <ul class="ctx-cons"><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p><b>Regulatory:</b> consent must be explicit, specific, and revocable; every change needs an audit trail.</p></li><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><p><b>Security:</b> sensitive actions need re-authentication (OTP and PIN).</p></li><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6h7M6 8.5v7M18 8.5v7M8.5 18h7"/></svg></span><p><b>Ecosystem:</b> dozens of banks, insurers and fund houses, each with different account types and discovery behaviour.</p></li><li><span class="ctx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><p><b>Scope:</b> a 0-to-1 mobile app for iOS and Android, designed inside DreamOrbit’s fintech practice.</p></li></ul>
   </div>
 </section>
 
@@ -1497,32 +1475,8 @@ body.cs::before {
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>Account details</b><span>Masked numbers, balance and history</span></li>
         </ul>
       </div>
-      <div class="ab-phone" role="img" aria-label="Linked accounts screen: HDFC Bank accounts with masked numbers, balance and an Accept Consent action">
-        <div class="ab-screen">
-          <p class="ab-bar"><span class="ab-menu" aria-hidden="true"><i></i><i></i><i></i></span>Accounts<span class="ab-av" aria-hidden="true">AJ</span></p>
-          <div class="abx-hero">
-            <small>Total linked balance</small>
-            <b>₹ 14,00,000</b>
-            <span class="tr">Live</span>
-            <svg class="abx-spark" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="abg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7cf0cb" stop-opacity=".35"/><stop offset="1" stop-color="#7cf0cb" stop-opacity="0"/></linearGradient></defs><path class="fl" d="M0 24 C14 22 20 10 34 14 S58 26 72 14 S100 4 120 6 V30 H0z"/><path d="M0 24 C14 22 20 10 34 14 S58 26 72 14 S100 4 120 6"/></svg>
-            <div class="abx-k"><span><b>04</b>Linked accounts</span><span><b>12</b>Pending consents</span></div>
-          </div>
-          <div class="ab-tabs"><span class="on">Linked Accounts</span><span>Delinked Accounts</span></div>
-          <div class="ab-chips"><span class="on">Banks</span><span>Mutual Funds</span><span>Insurance</span><span>Fixed Dep.</span></div>
-          <div class="ab-acc">
-            <span class="ab-bk" aria-hidden="true">H</span>
-            <p class="ab-name">HDFC Bank</p><span class="ab-st">Linked</span>
-            <p class="ab-sub">Current · **** 0329</p>
-            <p class="ab-amt">₹ 14,00,000.00<small>Refreshed 21/03/22</small></p>
-          </div>
-          <div class="ab-acc">
-            <span class="ab-bk" aria-hidden="true">H</span>
-            <p class="ab-name">HDFC Bank</p><span class="ab-st">Linked</span>
-            <p class="ab-sub">Current · **** 0329</p>
-            <p class="ab-amt"><span class="na">Balance: N/A</span><em class="ac">Accept Consent</em></p>
-          </div>
-          <div class="ab-acc ab-ghost"><span class="ab-bk" aria-hidden="true">H</span><p class="ab-name">HDFC Bank</p><span></span><p class="ab-sub">Current · **** 0329</p></div>
-        </div>
+      <div class="ab-phone cx-root" aria-label="Accounts screen: linked HDFC Bank accounts with masked numbers, balance, refresh and an Accept Consent action">
+        <div data-cx="accounts" aria-label="CRIF Connect app, interactive"></div>
       </div>
     </div>
     <p class="src">Source: <a href="https://www.crifconnect.com/">crifconnect.com</a>. The company is ISO 27001:2013 certified.</p>
@@ -1535,9 +1489,9 @@ body.cs::before {
     <h2>Three tensions, not three features</h2>
     <p class="lead narrow">The brief said "build an account aggregator app." The real work was resolving three tensions that make people abandon the flow.</p>
     <div class="cards">
-      <div class="tension"><h3>Discovery vs. effort</h3><p><b>Account auto-discovery.</b> Adding each bank account by hand is time-consuming, cumbersome and error-prone. Users need accounts identified and integrated automatically.</p></div>
-      <div class="tension"><h3>Consent vs. trust</h3><p><b>User consent.</b> People hesitate to let an aggregator access their data when security and privacy are not explained. They need a clear process that builds confidence and protects data.</p></div>
-      <div class="tension"><h3>Control vs. complexity</h3><p><b>Account management.</b> Linking, delinking and relinking are complex and confusing. Users need a simple system to manage connected accounts with ease.</p></div>
+      <div class="tension"><div class="tz-viz" aria-hidden="true"><span class="tz-n">01</span><span class="tz-ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></span><span class="tz-beam"><i class="tz-dot"></i></span><span class="tz-ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M5 12H3M21 12h-2M7 7L5.5 5.5M17 7l1.5-1.5"/><circle cx="12" cy="14" r="5"/></svg></span></div><h3>Discovery vs. effort</h3><p><b>Account auto-discovery.</b> Adding each bank account by hand is time-consuming, cumbersome and error-prone. Users need accounts identified and integrated automatically.</p></div>
+      <div class="tension"><div class="tz-viz" aria-hidden="true"><span class="tz-n">02</span><span class="tz-ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="4"/></svg></span><span class="tz-beam"><i class="tz-dot"></i></span><span class="tz-ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span></div><h3>Consent vs. trust</h3><p><b>User consent.</b> People hesitate to let an aggregator access their data when security and privacy are not explained. They need a clear process that builds confidence and protects data.</p></div>
+      <div class="tension"><div class="tz-viz" aria-hidden="true"><span class="tz-n">03</span><span class="tz-ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/></svg></span><span class="tz-beam"><i class="tz-dot"></i></span><span class="tz-ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><path d="M8 6h8M6 8v8M18 8v8M8 18h8M7.5 7.5l3 3M16.5 7.5l-3 3"/></svg></span></div><h3>Control vs. complexity</h3><p><b>Account management.</b> Linking, delinking and relinking are complex and confusing. Users need a simple system to manage connected accounts with ease.</p></div>
     </div>
     <p class="muted narrow" style="margin-top:32px"><b>North Star:</b> a person can always answer "who can see what, and how do I stop it?" in under 10 seconds.</p>
 
@@ -1839,23 +1793,31 @@ body.cs::before {
     <h2>Consent as a state machine</h2>
     <p class="lead narrow">The hardest design problem was making four consent states and their legal transitions predictable. I mapped every transition first, then designed each screen to show only the actions valid for the current state.</p>
 
-    <div class="lab" id="lab">
-      <div class="lab-grid">
-        <div>
-          <h3>Try the lifecycle</h3>
-          <p class="muted">Each state only offers the actions the regulation allows. A change is logged after the PIN.</p>
-          <div class="states" id="states" style="margin-top:16px"></div>
-        </div>
-        <div class="lab-side">
-          <div class="card3" id="card3" aria-live="polite"></div>
-          <div class="acts" id="acts"></div>
-          <div class="pin" id="pin"><span>Enter 6-digit PIN</span><span class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" id="verify">Verify PIN</button></div>
-          <p class="log" id="log" aria-live="polite"></p>
+    <div class="cx-root cx-stage cx-lab" data-cx-lab>
+      <div class="cx-lab-grid">
+        <div class="cx-lab-dev" aria-label="Consents screen. Use the actions on the consent card to change its state."></div>
+        <div class="cx-lab-side">
+          <div>
+            <h3>Try the lifecycle</h3>
+            <p>Each state only offers the actions the regulation allows. A change is logged after the PIN.</p>
+          </div>
+          <div>
+            <p class="cx-lab-k">States</p>
+            <div class="cx-sm">
+              <div class="cx-sm-n" data-st="Pending" style="--c:#F59E0B"><b>Pending</b><small>Awaiting a decision</small></div>
+              <div class="cx-sm-n" data-st="Active" style="--c:#10B981"><b>Active</b><small>Data can be fetched</small></div>
+              <div class="cx-sm-n" data-st="Paused" style="--c:#818CF8"><b>Paused</b><small>Sharing is held</small></div>
+              <div class="cx-sm-n" data-st="Inactive" style="--c:#9AA0A6"><b>Inactive</b><small>Access is closed</small></div>
+            </div>
+            <div class="cx-moves" data-moves aria-live="polite"></div>
+          </div>
+          <div>
+            <p class="cx-lab-k">Timeline</p>
+            <ol class="cx-log" data-log aria-live="polite"></ol>
+          </div>
+          <button class="cx-reset" type="button" data-reset>Reset to Pending</button>
         </div>
       </div>
-      <h3 style="margin-top:28px">Timeline</h3>
-      <ul class="tl" id="tl" aria-label="Consent timeline"></ul>
-      <button class="reset" id="reset" type="button">Reset to Pending</button>
     </div>
 
     
@@ -1877,247 +1839,41 @@ body.cs::before {
       <li><span class="sol-ic" aria-hidden="true"><svg><use href="#ci-layers"/></svg></span><h4>Design system</h4><p>Roboto with four text styles, one primary (#003B79) and one accent (#FF7D00), documented component specs (56px CTAs, 14px radius, 342px card width), custom fintech icons, bank logo tiles, and status colours for success, error and action required.</p>
         <div class="swatches" aria-hidden="true"><span class="sw" style="background:#003B79"></span><span class="sw" style="background:#FF7D00"></span><span class="sw" style="background:#B0CEED"></span><span class="sw" style="background:#E3F1FF"></span><span class="sw" style="background:#20AB4C"></span><span class="sw" style="background:#EC1111"></span><span class="sw" style="background:#EC7D11"></span></div></li>
     </ol>
-    <div class="mk" aria-label="Key screens: home, consent request, timeline and PIN confirmation">
-      <p class="mk-lead">The four screens that carry the product: see what needs you, decide with full context, read the record, confirm with a PIN.</p>
-      <div class="mk-stage">
-        <div class="mk-fly f1"><span>Net worth</span><b>₹ 13,42,300</b><em>▲ 2.4% this month</em></div>
-        <div class="mk-fly f2"><span>Consent active</span><div class="mk-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><circle class="a" cx="18" cy="18" r="14"/></svg><b>8 mo</b></div><em>left of 12</em></div>
-        <div class="mk-fly f3"><span>PIN verified</span><b>✓ Consent revoked</b><em>Logged in Timeline</em></div>
-        <figure class="mk-ph p1"><div class="mk-dev"><div class="mk-scr"><div class="mk-sb"><b>9:41</b><i></i></div><div class="mk-hi"><span>Hi, Alex</span><em>AJ</em></div>
-<div class="mk-nw"><small>Net worth</small><b>₹ 13,42,300</b><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 24 C14 22 20 10 34 14 S58 26 72 14 S100 4 120 6"/></svg><div><span><b>04</b>Linked</span><span><b>12</b>Pending</span></div></div>
-<p class="mk-h">Needs you</p>
-<div class="mk-row"><i>F</i><span><b>Finserv Capital</b><small>Loan underwriting · 12 mo</small></span><u>Accept</u></div>
-<div class="mk-row"><i class="b">W</i><span><b>Wealthwise</b><small>Portfolio review · 6 mo</small></span><u>Accept</u></div>
-<div class="mk-nav"><i class="on"></i><i></i><i></i><i></i></div></div></div><figcaption>Home</figcaption></figure><figure class="mk-ph p2"><div class="mk-dev"><div class="mk-scr"><div class="mk-sb"><b>9:41</b><i></i></div><p class="mk-t">Consent request</p>
-<div class="mk-who"><i>F</i><span><b>Finserv Capital</b><small>Wants to view your data</small></span></div>
-<dl class="mk-kv"><div><dt>Purpose</dt><dd>Loan underwriting</dd></div><div><dt>Duration</dt><dd>12 months</dd></div><div><dt>Frequency</dt><dd>Daily</dd></div><div><dt>Data range</dt><dd>Last 6 months</dd></div></dl>
-<p class="mk-h">Accounts to share</p>
-<div class="mk-ck on"><i></i>HDFC · **** 0329</div><div class="mk-ck on"><i></i>Mutual fund · 4012</div><div class="mk-ck"><i></i>Deposit · 7781</div>
-<div class="mk-btn">Approve &amp; Continue</div><div class="mk-btn gh">Deny</div></div></div><figcaption>Approve consent</figcaption></figure><figure class="mk-ph p3"><div class="mk-dev"><div class="mk-scr"><div class="mk-sb"><b>9:41</b><i></i></div><p class="mk-t">Timeline</p>
-<ol class="mk-tl"><li style="--c:#46e3b4"><b>Consent approved</b><small>03 Jan 22 · PIN verified</small></li><li style="--c:#6fa8ff"><b>Data shared</b><small>21 Mar 22, 23:10 · 6 months</small></li><li style="--c:#ffb86b"><b>Paused</b><small>02 Apr 22 · by you</small></li><li style="--c:#46e3b4"><b>Resumed</b><small>09 Apr 22 · PIN verified</small></li><li style="--c:#c4b5fd"><b>Data shared</b><small>10 Apr 22, 06:00</small></li></ol>
-<div class="mk-nav"><i></i><i></i><i class="on"></i><i></i></div></div></div><figcaption>Timeline</figcaption></figure><figure class="mk-ph p4"><div class="mk-dev"><div class="mk-scr"><div class="mk-sb"><b>9:41</b><i></i></div><p class="mk-t c">Enter your PIN</p><p class="mk-sub">Confirm to revoke this consent</p>
-<div class="mk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-<div class="mk-pad"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="e"></i><i>0</i><i class="e">⌫</i></div></div></div><figcaption>Confirm with PIN</figcaption></figure>
+    <div class="mk cx-root">
+      <p class="mk-lead">Four screens that carry the product: find your bank, approve with full context, control every consent, read the record.</p>
+      <div class="cx-stage cx-keys" aria-label="Key screens: select bank, self consent, consents and timeline">
+        <div class="cx-keys-row">
+          <figure><div data-cx="selectBank" aria-label="CRIF Connect app, interactive"></div><figcaption><span>01 · Discover</span><b>Find your bank</b></figcaption></figure>
+          <figure><div data-cx="selfConsent" aria-label="CRIF Connect app, interactive"></div><figcaption><span>02 · Decide</span><b>Approve with context</b></figcaption></figure>
+          <figure><div data-cx="consents" aria-label="CRIF Connect app, interactive"></div><figcaption><span>03 · Control</span><b>Pause, revoke, review</b></figcaption></figure>
+          <figure><div data-cx="timeline" aria-label="CRIF Connect app, interactive"></div><figcaption><span>04 · Record</span><b>Read the timeline</b></figcaption></figure>
+        </div>
+        <p class="cx-hint">Every phone on this page is live: <b>tap</b> the tabs, buttons and cards.</p>
       </div>
+
       <details class="mk-all"><summary>View the full UI board</summary>
       <img class="board" src="./assets/crif/ui-design-1400.jpg" srcset="./assets/crif/ui-design-1400.jpg 1400w, ./assets/crif/ui-design@2x.jpg 2240w" sizes="(max-width: 1200px) 100vw, 1120px" width="1400" height="2946" decoding="async" alt="UI design board: onboarding, login, home, accounts, consents, timeline, profile and error states" loading="lazy">
       </details>
     </div>
 
-    <div class="fh" data-fh>
-      <div class="fh-stage">
+    <div class="cx-root cx-stage cx-proto" data-cx-proto>
+      <div class="cx-proto-head">
         <h3 class="fh-title">Interactive product flow</h3>
         <p class="fh-lead">The same story as the board: onboarding, login, home, accounts, consents, timeline, profile and an empty state.</p>
-        <div class="fh-frame">
-          <div class="fh-side">
-            <div class="fh-chip fx fx-step"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Step</span><b data-fh-step>Onboarding</b><div class="fx-seg" data-fh-seg aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><em class="fx-n" data-fh-n>01 / 06</em></div>
-            <div class="fh-chip fx fx-always"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Always</span><b>Pause or revoke anytime</b><div class="fx-tg" aria-hidden="true"><i class="on">Share</i><i>Pause</i><i>Revoke</i></div></div>
-          </div>
-          <div class="fh-device">
-          <div class="fh-screen is-dark">
-            <div class="fh-notch" aria-hidden="true"></div>
-            <div class="fh-status" aria-hidden="true">
-              <span>9:41</span>
-              <span>
-                <svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
-                <svg viewBox="0 0 15 11"><path d="M7.5 2.2c2.1 0 4 .8 5.5 2.1l1.2-1.3A9.6 9.6 0 0 0 7.5.4 9.6 9.6 0 0 0 .8 3l1.2 1.3a7.8 7.8 0 0 1 5.5-2.1zm0 3.6c1.1 0 2.1.4 2.9 1.1l1.2-1.3a6 6 0 0 0-8.2 0l1.2 1.3c.8-.7 1.8-1.1 2.9-1.1zm0 3.5L9 7.8a2.2 2.2 0 0 0-3 0z"/></svg>
-                <svg viewBox="0 0 25 11"><rect x=".5" y=".5" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><rect x="2" y="2" width="16" height="7" rx="1.6"/><rect x="23" y="3.5" width="1.6" height="4" rx=".8" opacity=".45"/></svg>
-              </span>
-            </div>
-            <div class="fh-view">
-              <div class="fh-panel is-on" id="fh-panel-0" role="tabpanel" aria-labelledby="fh-tab-0" data-tone="dark" data-panel="0">
-                <div class="ob">
-                  <div class="ob-stage">
-                    <div class="ob-slide is-on">
-                      <div class="ob-art" aria-hidden="true"><svg class="ring" viewBox="0 0 136 136"><circle class="trk" cx="68" cy="68" r="52"/><circle class="arc a1" cx="68" cy="68" r="52" style="--l:120" stroke-dashoffset="0"/><circle class="arc a2" cx="68" cy="68" r="52" style="--l:70" stroke-dashoffset="-125"/><circle class="arc a3" cx="68" cy="68" r="52" style="--l:60" stroke-dashoffset="-200"/></svg><span class="core"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="oc c1"><i></i>Share</span><span class="oc c2"><i></i>Pause</span><span class="oc c3"><i></i>Revoke</span></div>
-                      <div class="ob-preview" aria-hidden="true">
-                        <div class="mini"><i>AL</i><span><b>Consent</b><small>Sharing is on</small></span><em>Daily</em></div>
-                        <div class="mini"><i>BK</i><span><b>Bank</b><small>XXXX 4012</small></span><em>Linked</em></div>
-                      </div>
-                      <h3>Manage consents easily</h3>
-                      <p class="fh-muted">Seamlessly manage and share your financial information digitally.</p>
-                    </div>
-                    <div class="ob-slide">
-                      <div class="ob-art" aria-hidden="true"><svg class="ring" viewBox="0 0 136 136"><circle class="trk" cx="68" cy="68" r="52"/><circle class="arc a1" cx="68" cy="68" r="52" style="--l:190" stroke-dashoffset="0"/><circle class="arc a2" cx="68" cy="68" r="52" style="--l:90" stroke-dashoffset="-195"/></svg><span class="core"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18"/></svg></span><span class="oc c1"><i></i>RBI-licensed</span><span class="oc c2"><i></i>One place</span><span class="oc c3"><i></i>Live</span></div>
-                      <div class="ob-preview" aria-hidden="true">
-                        <div class="mini"><i>OK</i><span><b>Regulated</b><small>One place for your assets</small></span><em>Live</em></div>
-                        <div class="mini"><i>MF</i><span><b>Mutual fund</b><small>XXXX 4012</small></span><em>Tracked</em></div>
-                      </div>
-                      <h3>Trustworthy</h3>
-                      <p class="fh-muted">A regulated entity. Link accounts and keep track of your financial assets in one place.</p>
-                    </div>
-                    <div class="ob-slide">
-                      <div class="ob-art ob-flow" aria-hidden="true"><span class="of-n n1"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18"/></svg><em>Bank</em></span><span class="of-ln"><i></i><i></i><i></i></span><span class="of-n n2"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><em>Encrypted</em></span><span class="of-ln"><i></i><i></i><i></i></span><span class="of-n n3"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><em>You approve</em></span><span class="oc c1"><i></i>Not stored</span><span class="oc c3"><i></i>Private</span></div>
-                      <div class="ob-preview" aria-hidden="true">
-                        <div class="mini"><i>LK</i><span><b>Encrypted</b><small>Shared data stays protected</small></span><em>On</em></div>
-                        <div class="mini"><i>AL</i><span><b>Not stored</b><small>Only what you approve</small></span><em>Private</em></div>
-                      </div>
-                      <h3>Your data is secure with us</h3>
-                      <p class="fh-muted">What you choose to share stays encrypted, and it is not kept for other uses.</p>
-                    </div>
-                    <div class="ob-slide">
-                      <div class="ob-preview ob-rows" aria-hidden="true">
-                        <div class="ob-row is-on"><span>Share</span><u></u></div>
-                        <div class="ob-row is-on"><span>Pause</span><u></u></div>
-                        <div class="ob-row"><span>Revoke</span><u></u></div>
-                      </div>
-                      <h3>Benefits</h3>
-                      <p class="fh-muted">You decide what is shared, and you can pause or revoke it.</p>
-                    </div>
-                  </div>
-                  <div class="ob-bar">
-                    <div class="ob-dots" role="group" aria-label="Onboarding pages">
-                      <button type="button" aria-current="true" aria-label="Manage consents"></button>
-                      <button type="button" aria-label="Trustworthy"></button>
-                      <button type="button" aria-label="Data secure"></button>
-                      <button type="button" aria-label="Benefits"></button>
-                    </div>
-                    <button type="button" class="ob-next" data-ob-next>Next</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="fh-panel" id="fh-panel-1" role="tabpanel" aria-labelledby="fh-tab-1" data-tone="light" data-panel="1" inert aria-hidden="true">
-                <div class="fh-login">
-                  <p class="fh-brand">Account link</p>
-                  <h3>Login</h3>
-                  <div>
-                    <p class="fh-k" style="margin-bottom:6px">Mobile number</p>
-                    <div class="fh-field">Enter mobile number</div>
-                  </div>
-                  <div>
-                    <p class="fh-k" style="margin-bottom:6px">4-digit PIN</p>
-                    <div class="fh-pins" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-                  </div>
-                  <button type="button" class="fh-text" data-fh-note="login">Forgot PIN?</button>
-                  <p class="fh-note" data-login-note></p>
-                  <button type="button" class="fh-cta" data-fh-go="2">Login</button>
-                  <p class="fh-signup">Don't have an account? <button type="button" data-fh-note="signup">Sign up</button></p>
-                </div>
-              </div>
-
-              <div class="fh-panel" id="fh-panel-2" role="tabpanel" aria-labelledby="fh-tab-2" data-tone="light" data-panel="2" inert aria-hidden="true">
-                <div class="fh-home">
-                  <div class="fh-who">
-                    <span class="fh-avatar" aria-hidden="true">AL</span>
-                    <span><b>Your overview</b><small class="fh-muted">Account link</small></span>
-                    <span class="fh-bell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></span>
-                  </div>
-                  <div class="fh-worth">
-                    <p class="fh-muted">Net worth</p>
-                    <p class="fh-worth-val">₹ ••••••</p>
-                    <div class="fh-worth-row">
-                      <button type="button" data-fh-go="3">Link account</button>
-                      <p class="fh-muted">Last refreshed · today</p>
-                    </div>
-                  </div>
-                  <div class="fh-counts">
-                    <span>Pending consents <em>1</em></span>
-                    <span>Linked accounts <em>2</em></span>
-                  </div>
-                  <p class="fh-sec">New requests</p>
-                  <div class="fh-req">
-                    <span class="fh-mark" aria-hidden="true">MF</span>
-                    <span><b>Mutual fund</b><small class="fh-muted">Consent request</small></span>
-                    <button type="button" data-accept aria-pressed="false">Accept</button>
-                  </div>
-                  <p class="fh-sec">Assets</p>
-                  <div class="fh-assets">
-                    <span class="fh-asset"><span class="fh-muted">Bank</span><b>₹ ••••••</b></span>
-                    <span class="fh-asset"><span class="fh-muted">Mutual fund</span><b>₹ ••••••</b></span>
-                    <span class="fh-asset"><span class="fh-muted">Deposit</span><b>₹ ••••••</b></span>
-                    <span class="fh-asset"><span class="fh-muted">Insurance</span><b>₹ ••••••</b></span>
-                  </div>
-                  <div class="fh-nav" aria-hidden="true"><span class="is-on">Home</span><span>Accounts</span><span>Consents</span><span>Profile</span></div>
-                </div>
-              </div>
-
-              <div class="fh-panel" id="fh-panel-3" role="tabpanel" aria-labelledby="fh-tab-3" data-tone="light" data-panel="3" inert aria-hidden="true">
-                <div class="fh-block">
-                  <div class="fh-appbar"><i aria-hidden="true">‹</i><h3>Select accounts to link</h3></div>
-                  <p class="fh-muted">Choose what to share. You can change this later.</p>
-                  <div class="fh-list">
-                    <label class="fh-acct"><span class="fh-mark" aria-hidden="true">BK</span><span><b>Bank</b><small class="fh-muted">Savings · XXXX 4012</small></span><input type="checkbox" checked></label>
-                    <label class="fh-acct"><span class="fh-mark" aria-hidden="true">MF</span><span><b>Mutual fund</b><small class="fh-muted">Folio · XXXX 4012</small></span><input type="checkbox" checked></label>
-                    <label class="fh-acct"><span class="fh-mark" aria-hidden="true">DP</span><span><b>Deposit</b><small class="fh-muted">Account · XXXX 4012</small></span><input type="checkbox"></label>
-                  </div>
-                  <button type="button" class="fh-cta" data-fh-go="4">Continue</button>
-                </div>
-              </div>
-
-              <div class="fh-panel" id="fh-panel-4" role="tabpanel" aria-labelledby="fh-tab-4" data-tone="light" data-panel="4" inert aria-hidden="true">
-                <div class="fh-block">
-                  <div class="fh-appbar"><i aria-hidden="true">‹</i><h3>Account details</h3></div>
-                  <div class="fh-ad">
-                    <span class="fh-mark" aria-hidden="true">BK</span>
-                    <span><b>Bank</b><small class="fh-muted">XXXX 4012</small></span>
-                    <span><small class="fh-muted">Balance</small><b>₹ ••••••</b></span>
-                  </div>
-                  <div class="fh-actions">
-                    <button type="button" data-delink>Delink</button>
-                    <button type="button" data-timeline>Timeline</button>
-                  </div>
-                  <p class="fh-note" data-delink-note></p>
-                  <h4>Timeline</h4>
-                  <ul class="fh-tl">
-                    <li><b>Consent approved</b><span class="fh-muted">Today · PIN</span></li>
-                    <li><b>Account linked</b><span class="fh-muted">Today · XXXX 4012</span></li>
-                    <li><b>Statement generated</b><span class="fh-muted">Today</span></li>
-                    <li><b>Sharing paused</b><span class="fh-muted">Today</span></li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="fh-panel" id="fh-panel-5" role="tabpanel" aria-labelledby="fh-tab-5" data-tone="light" data-panel="5" inert aria-hidden="true">
-                <div class="fh-empty">
-                  <div class="fh-seg" aria-hidden="true"><span class="is-on">Linked</span><span>Delinked</span></div>
-                  <div class="fh-illo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg></div>
-                  <h3>No linked accounts</h3>
-                  <p class="fh-muted">Nothing is shared until you link an account and approve a consent.</p>
-                  <button type="button" class="fh-cta" data-fh-go="3">Link accounts</button>
-                </div>
-              </div>
-            </div>
-            <div class="fh-homebar" aria-hidden="true"><i></i></div>
-          </div>
-          </div>
-          <div class="fh-side fh-side-r">
-            <div class="fh-chip fx fx-view"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>In view</span><b data-fh-fact>Four value lines, then Next</b><div class="fx-live" aria-hidden="true"><i></i>Live prototype</div></div>
-            <div class="fh-chip fx fx-states"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Consent states</span><div class="fx-st" aria-hidden="true"><i style="--c:#ffb86b">Pending</i><i style="--c:#46e3b4">Active</i><i style="--c:#6fa8ff">Paused</i><i style="--c:#c4b5fd">Inactive</i></div></div>
-          </div>
-        </div>
-        <div class="fh-controls">
-          <div class="fh-tabs" role="tablist" aria-label="Product flow">
-            <button type="button" role="tab" id="fh-tab-0" aria-controls="fh-panel-0" aria-selected="true" tabindex="0">Onboarding</button>
-            <button type="button" role="tab" id="fh-tab-1" aria-controls="fh-panel-1" aria-selected="false" tabindex="-1">Login</button>
-            <button type="button" role="tab" id="fh-tab-2" aria-controls="fh-panel-2" aria-selected="false" tabindex="-1">Home</button>
-            <button type="button" role="tab" id="fh-tab-3" aria-controls="fh-panel-3" aria-selected="false" tabindex="-1">Accounts</button>
-            <button type="button" role="tab" id="fh-tab-4" aria-controls="fh-panel-4" aria-selected="false" tabindex="-1">Details</button>
-            <button type="button" role="tab" id="fh-tab-5" aria-controls="fh-panel-5" aria-selected="false" tabindex="-1">Empty</button>
-          </div>
-          <button type="button" class="fh-pause" data-fh-pause aria-pressed="false">Pause</button>
-        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="system">
-  <div class="wrap">
-    <h2>A design system built for handoff</h2>
-    <p class="lead narrow">Every component was specified to the pixel so engineering could build without guessing.</p>
-    <div class="rows">
-      <div class="row"><b>Typography</b><p>Roboto. Page title 14 Regular, Title 2 16 Bold, Body 1 14 Regular, Body 2 12 Regular. Weights: Bold, Medium, Regular, Light.</p></div>
-      <div class="row"><b>Colour</b><p>Primary #003B79. Secondary #FF7D00, #B0CEED, #E3F1FF, #FFFFFF. Greys #010D1A, #5F5F5F, #717274, #C4C4C4. Status: success #20AB4C, error #EC1111, action #EC7D11. Light and dark tint scales for primary and secondary, plus linear gradients.</p></div>
-      <div class="row"><b>Components</b><p>Primary CTA 342×56, radius 14, 16px bold. Secondary CTA (light and disabled #7E7E7E). Segmented control 342×46. FAB 65px with 24px icon. Consent card 342×216, radius 10, 1px #E3F1FF border. Bank row 342×56. Bottom nav 390×68. Toasts 350×48 for success, error and action.</p></div>
-      <div class="row"><b>Assets</b><p>18 custom fintech icons, eight bank logo tiles (HDFC, ICICI, SBI, Axis, BOB, Kotak, PNB, Canara) at 53×53, and three custom illustrations for 404, connection lost and maintenance.</p></div>
+      <div class="cx-proto-grid">
+        <ul class="cx-steps" aria-label="Screens, part 1"><li><button type="button" data-view="onboarding"><i>01</i><span>Onboarding<small>Four trust screens</small></span></button></li><li><button type="button" data-view="login"><i>02</i><span>Login<small>Mobile number and PIN</small></span></button></li><li><button type="button" data-view="home"><i>03</i><span>Home<small>Net worth, consents, assets</small></span></button></li><li><button type="button" data-view="selectBank"><i>04</i><span>Link a bank<small>Popular banks first</small></span></button></li><li><button type="button" data-view="accounts"><i>05</i><span>Accounts<small>Linked and delinked</small></span></button></li></ul>
+        <div class="cx-proto-dev" aria-label="CRIF Connect prototype"></div>
+        <ul class="cx-steps r" aria-label="Screens, part 2"><li><button type="button" data-view="selfConsent"><i>06</i><span>Approve a consent<small>Purpose, duration, data range</small></span></button></li><li><button type="button" data-view="consents"><i>07</i><span>Consents<small>Four states, one card</small></span></button></li><li><button type="button" data-view="timeline"><i>08</i><span>Timeline<small>Every change, logged</small></span></button></li><li><button type="button" data-view="profile"><i>09</i><span>Profile<small>Numbers, language, pause</small></span></button></li><li><button type="button" data-view="empty"><i>10</i><span>Empty state<small>A next step, not a dead end</small></span></button></li></ul>
+      </div>
+      <p class="cx-hint">Tap inside the phone: <b>Next</b>, the bottom tabs, <b>Link Account</b>, consent actions and the PIN pad all work.</p>
     </div>
   </div>
 </section>
 
 <section id="success">
   <div class="wrap">
-    <h2>Product success</h2>
+    <h2>Where it landed</h2>
     <p class="lead narrow">CRIF Connect is live as an RBI-licensed Account Aggregator with a consumer app and web login, inside the consent-based data-sharing ecosystem the RBI framework created.</p>
     <h3 style="margin-top:8px">What I'm proudest of</h3>
     <ul class="narrow" style="margin-left:20px">
@@ -2145,8 +1901,8 @@ body.cs::before {
     <div class="out-h"><h3>The ecosystem it runs in</h3><span>Market context · 31 Mar 2026</span></div>
     <div class="kpis eco">
       <div class="kpi"><b>2.88<em>B</em></b><strong>Accounts enabled</strong><span>Financial accounts able to share data through the framework.</span></div>
-      <div class="kpi"><b>284.6<em>M</em></b><strong>Accounts linked</strong><span>Linked by users, up from about 80K in January 2022.</span></div>
-      <div class="kpi"><b>60<em>%</em></b><strong>NBFC share</strong><span>Of FY25 completed consents, so lenders are the main requesters.</span></div>
+      <div class="kpi kpi-ring"><b>284.6<em>M</em></b><strong>Accounts linked</strong><span>Linked by users, up from about 80K in January 2022.</span><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" style="--p:9.9"/></svg><small class="ring-l">≈ 10% of enabled</small></div>
+      <div class="kpi kpi-ring"><b>60<em>%</em></b><strong>NBFC share</strong><span>Of FY25 completed consents, so lenders are the main requesters.</span><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" style="--p:60"/></svg><small class="ring-l">of completed consents</small></div>
       <div class="kpi"><b>ISO</b><strong>27001:2013</strong><span>Certified, which is the security promise the interface has to prove.</span></div>
     </div>
     <p class="out-note">Source: Dept. of Financial Services, Sahamati and crifconnect.com. These are ecosystem figures, not CRIF Connect's own.</p>
@@ -2176,58 +1932,6 @@ body.cs::before {
 </main>
 <footer class="cs-foot"><div class="wrap"><a href="./index.html#work">Back to selected work</a></div></footer>
 
-<script>
-(function(){
-  var S={Pending:{Approve:'Active'},Active:{Pause:'Paused',Revoke:'Inactive'},Paused:{Resume:'Active',Revoke:'Inactive'},Inactive:{}};
-  var order=['Pending','Active','Paused','Inactive'];
-  var verbs={Approve:'approved',Pause:'paused',Resume:'resumed',Revoke:'revoked'};
-  var cur,want,tl;
-  var st=document.getElementById('states'),ac=document.getElementById('acts'),lg=document.getElementById('log'),
-      cd=document.getElementById('card3'),pin=document.getElementById('pin'),dots=pin.querySelectorAll('i'),
-      tlEl=document.getElementById('tl');
-  function init(){cur='Pending';want=null;tl=[['Consent request received','Waiting for your approval']];render();}
-  var icons={
-    Pending:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>',
-    Active:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.2 2.2 4.8-5"/></svg>',
-    Paused:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M10 9v6M14 9v6"/></svg>',
-    Inactive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>',
-    Approve:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
-    Pause:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6v12M15 6v12"/></svg>',
-    Resume:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l10 6-10 6z"/></svg>',
-    Revoke:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 7L7 17"/></svg>'
-  };
-  var hints={Pending:'Awaiting a decision',Active:'Data can be fetched',Paused:'Sharing is held',Inactive:'Access is closed'};
-  var share={Pending:'Not shared',Active:'Shared daily',Paused:'Held',Inactive:'Closed'};
-  function render(msg){
-    st.innerHTML='';
-    order.forEach(function(n){
-      var d=document.createElement('div');
-      d.className='state';
-      d.innerHTML=icons[n]+'<span>'+n+'</span><small>'+hints[n]+'</small>';
-      if(n===cur)d.setAttribute('aria-current','true');
-      st.appendChild(d);
-    });
-    cd.innerHTML='<div class="card-top"><span class="card-ico">'+icons[cur]+'</span><div style="flex:1"><div class="t"><span>Self consent</span><span class="b">'+cur+'</span></div><small>Wealth Management Service</small></div></div><div class="facts"><div><span>Frequency</span><b>'+(cur==='Pending'?'On demand':'Daily')+'</b></div><div><span>Expiry</span><b>03/01/22</b></div><div><span>Sharing</span><b>'+share[cur]+'</b></div></div>';
-    ac.innerHTML='';pin.classList.remove('on');dots.forEach(function(d){d.className='';});
-    var keys=Object.keys(S[cur]);
-    if(!keys.length){var t=document.createElement('p');t.textContent='Inactive consents can only be viewed in the Timeline.';t.style.margin='0';ac.appendChild(t);}
-    keys.forEach(function(k){var b=document.createElement('button');b.type='button';b.innerHTML=icons[k]+' '+k;b.style.display='inline-flex';b.style.alignItems='center';b.style.gap='8px';b.onclick=function(){want=k;pin.classList.add('on');lg.innerHTML='<em>'+k+'</em> needs PIN verification before anything changes.';};ac.appendChild(b);});
-    lg.innerHTML=msg||'Pending consents can only be approved. Nothing is shared until you do.';
-    tlEl.innerHTML=tl.slice().reverse().map(function(e){return '<li><b>'+e[0]+'</b>'+e[1]+'</li>';}).join('');
-  }
-  document.getElementById('verify').onclick=function(){
-    if(!want)return;var i=0,k=want;
-    var iv=setInterval(function(){
-      if(i<6){dots[i].className='f';i++;return;}
-      clearInterval(iv);var from=cur;cur=S[cur][k];want=null;
-      tl.push(['Consent has been '+verbs[k],'Auth type: PIN · '+from+' to '+cur]);
-      render('PIN verified. Consent moved from '+from+' to <em>'+cur+'</em> and was logged in the Timeline.');
-    },70);
-  };
-  document.getElementById('reset').onclick=init;
-  init();
-})();
-</script>
 <script src="./i18n.js?v=lang2"></script>
 <script>
 (function () {
@@ -2245,203 +1949,6 @@ body.cs::before {
   button && button.addEventListener("click", function () {
     apply(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
   });
-})();
-</script>
-<script>
-(function () {
-  var root = document.querySelector("[data-fh]");
-  if (!root) return;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var tabs = Array.prototype.slice.call(root.querySelectorAll("[role='tab']"));
-  var panels = Array.prototype.slice.call(root.querySelectorAll("[role='tabpanel']"));
-  var screen = root.querySelector(".fh-screen");
-  var slides = Array.prototype.slice.call(root.querySelectorAll(".ob-slide"));
-  var dots = Array.prototype.slice.call(root.querySelectorAll(".ob-dots button"));
-  var pauseBtn = root.querySelector("[data-fh-pause]");
-  var note = root.querySelector("[data-login-note]");
-  var delinkNote = root.querySelector("[data-delink-note]");
-  var stepEl = root.querySelector("[data-fh-step]");
-  var factEl = root.querySelector("[data-fh-fact]");
-  var names = ["Onboarding", "Login", "Home", "Accounts", "Details", "Empty"];
-  var facts = [
-    "Four value lines, then Next",
-    "Mobile number and a 4-digit PIN",
-    "Net worth, consents and assets",
-    "Choose what to link",
-    "Balance, delink and timeline",
-    "No linked accounts yet"
-  ];
-  var obFacts = [
-    "Manage consents in one place",
-    "A regulated place to link",
-    "Sharing stays encrypted",
-    "Pause or revoke what you share"
-  ];
-  var index = 0;
-  var ob = 0;
-  var timer = null;
-  var paused = false;
-  var hovered = false;
-  var focused = false;
-  var offscreen = false;
-  var delay = 4600;
-
-  function paintChips() {
-    if (stepEl) stepEl.textContent = names[index];
-    var segs = root.querySelectorAll("[data-fh-seg] i");
-    for (var q = 0; q < segs.length; q++) segs[q].classList.toggle("on", q <= index);
-    var nEl = root.querySelector("[data-fh-n]");
-    if (nEl) nEl.textContent = "0" + (index + 1) + " / 06";
-    if (factEl) factEl.textContent = index === 0 ? obFacts[ob] : facts[index];
-  }
-
-  function setOb(n) {
-    ob = (n + slides.length) % slides.length;
-    slides.forEach(function (slide, i) {
-      var on = i === ob;
-      slide.classList.toggle("is-on", on);
-      slide.setAttribute("aria-hidden", on ? "false" : "true");
-    });
-    dots.forEach(function (dot, i) {
-      if (i === ob) dot.setAttribute("aria-current", "true");
-      else dot.removeAttribute("aria-current");
-    });
-    paintChips();
-  }
-
-  function show(i) {
-    var next = (i + tabs.length) % tabs.length;
-    if (next === 0 && index !== 0) setOb(0);
-    index = next;
-    tabs.forEach(function (tab, n) {
-      var on = n === index;
-      tab.setAttribute("aria-selected", on ? "true" : "false");
-      tab.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function (panel, n) {
-      var on = n === index;
-      panel.classList.toggle("is-on", on);
-      if (on) {
-        panel.removeAttribute("inert");
-        panel.removeAttribute("aria-hidden");
-      } else {
-        panel.setAttribute("inert", "");
-        panel.setAttribute("aria-hidden", "true");
-      }
-    });
-    if (screen) screen.classList.toggle("is-dark", index === 0);
-    paintChips();
-  }
-
-  function held() {
-    return paused || hovered || focused || reduce || document.hidden || offscreen;
-  }
-  function stop() {
-    if (timer) { clearTimeout(timer); timer = null; }
-  }
-  function arm() {
-    stop();
-    if (held()) return;
-    timer = setTimeout(function () {
-      if (index === 0 && ob < slides.length - 1) setOb(ob + 1);
-      else show(index + 1);
-      arm();
-    }, delay);
-  }
-  function go(i) {
-    var n = (i + tabs.length) % tabs.length;
-    if (tabs[n] && tabs[n].focus) tabs[n].focus({ preventScroll: true });
-    show(n);
-    arm();
-  }
-
-  tabs.forEach(function (tab, n) {
-    tab.addEventListener("click", function () { show(n); arm(); });
-  });
-  root.querySelector("[role='tablist']").addEventListener("keydown", function (e) {
-    var next = index;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next++;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next--;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = tabs.length - 1;
-    else return;
-    e.preventDefault();
-    go(next);
-  });
-  dots.forEach(function (dot, n) {
-    dot.addEventListener("click", function () { setOb(n); arm(); });
-  });
-  var nextBtn = root.querySelector("[data-ob-next]");
-  if (nextBtn) nextBtn.addEventListener("click", function () {
-    if (ob < slides.length - 1) { setOb(ob + 1); arm(); }
-    else go(1);
-  });
-  root.querySelectorAll("[data-fh-go]").forEach(function (btn) {
-    btn.addEventListener("click", function () { go(Number(btn.getAttribute("data-fh-go"))); });
-  });
-  root.querySelectorAll("[data-fh-note]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (!note) return;
-      note.textContent = btn.getAttribute("data-fh-note") === "signup"
-        ? "Sign up continues in the full product."
-        : "PIN reset continues in the full product.";
-    });
-  });
-  var accept = root.querySelector("[data-accept]");
-  if (accept) accept.addEventListener("click", function () {
-    var on = accept.getAttribute("aria-pressed") === "true";
-    accept.setAttribute("aria-pressed", on ? "false" : "true");
-    accept.textContent = on ? "Accept" : "Accepted";
-  });
-  var delink = root.querySelector("[data-delink]");
-  if (delink) delink.addEventListener("click", function () {
-    if (delinkNote) delinkNote.textContent = "Enter PIN to delink this account.";
-  });
-  var timeline = root.querySelector("[data-timeline]");
-  if (timeline) timeline.addEventListener("click", function () {
-    var panel = timeline.closest(".fh-panel");
-    var list = panel && panel.querySelector(".fh-tl");
-    if (panel && list) panel.scrollTop = list.offsetTop;
-  });
-  root.addEventListener("mouseenter", function () { hovered = true; stop(); });
-  root.addEventListener("mouseleave", function () { hovered = false; arm(); });
-  root.addEventListener("focusin", function () { focused = true; stop(); });
-  root.addEventListener("focusout", function (e) {
-    if (root.contains(e.relatedTarget)) return;
-    focused = false;
-    arm();
-  });
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stop();
-    else arm();
-  });
-  if (pauseBtn) {
-    if (reduce) {
-      pauseBtn.disabled = true;
-      pauseBtn.textContent = "Autoplay off";
-      pauseBtn.setAttribute("aria-pressed", "true");
-    } else {
-      pauseBtn.addEventListener("click", function () {
-        paused = !paused;
-        pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
-        pauseBtn.textContent = paused ? "Play" : "Pause";
-        arm();
-      });
-    }
-  }
-  slides.forEach(function (slide, i) { if (i !== 0) slide.setAttribute("aria-hidden", "true"); });
-  show(0);
-  if ("IntersectionObserver" in window) {
-    offscreen = true;
-    var io = new IntersectionObserver(function (entries) {
-      offscreen = !entries[0].isIntersecting;
-      if (offscreen) stop();
-      else arm();
-    }, { threshold: 0.25 });
-    io.observe(root);
-  } else {
-    arm();
-  }
 })();
 </script>
 
@@ -2582,6 +2089,7 @@ html[dir="rtl"] .ar, html[dir="rtl"] .brr::after { transform: scaleX(-1) rotate(
   });
 })();
 </script>
-<script src="./case-i18n.js?v=1" defer></script>
+<script src="./crif-app.js?v=5"></script>
+<script src="./case-i18n.js?v=2" defer></script>
 </body>
 </html>

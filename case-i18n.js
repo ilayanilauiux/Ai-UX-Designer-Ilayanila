@@ -7,7 +7,7 @@
   var SKIP = {
     "contingent-workforce": ".win,.rp,.cmp,.pane,.wf,.wn,.ph,.rec-h,.rbody",
     "shift-management": ".appw",
-    "crif-connect": ".cover-phone,.ab-phone,.fh-screen,.fh-panel,.ob-preview,.card3,.states,.acts,.pin,.tl,.log,.reset"
+    "crif-connect": ".cover-phone,.ab-phone,.fh-screen,.fh-panel,.ob-preview,.card3,.states,.acts,.pin,.tl,.log,.reset,.cx-dev,.cx-float,.cx-proto-dev,.cx-lab-dev,.cx-log,.cx-moves"
   }[page] || "";
   var SHELL = ".sh,.sh-drawer,.sh-sub,.sh-toast";
   var INL = { A:1,B:1,I:1,EM:1,STRONG:1,SPAN:1,SMALL:1,CODE:1,BR:1,SUP:1,SUB:1,MARK:1,ABBR:1,WBR:1,U:1,S:1,KBD:1,CITE:1,Q:1,TIME:1,LABEL:1,BDI:1 };
@@ -95,7 +95,7 @@
     d.classList.remove("tr-wait");
   }
   var s = document.createElement("script");
-  s.src = "./tr-" + page + ".js?v=1";
+  s.src = "./tr-" + page + ".js?v=2";
   s.onload = function () { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start(); };
   s.onerror = function () { d.classList.remove("tr-wait"); };
   document.head.appendChild(s);
