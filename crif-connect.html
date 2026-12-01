@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=lang1">
-<link rel="stylesheet" href="./crif-app.css?v=4">
+<link rel="stylesheet" href="./crif-app.css?v=5">
 <script>
   try {
     if (null === "light") document.documentElement.setAttribute("data-theme", "light");
@@ -1489,9 +1489,9 @@ body.cs::before {
     <h2>Three tensions, not three features</h2>
     <p class="lead narrow">The brief said "build an account aggregator app." The real work was resolving three tensions that make people abandon the flow.</p>
     <div class="cards">
-      <div class="tension"><h3>Discovery vs. effort</h3><p><b>Account auto-discovery.</b> Adding each bank account by hand is time-consuming, cumbersome and error-prone. Users need accounts identified and integrated automatically.</p></div>
-      <div class="tension"><h3>Consent vs. trust</h3><p><b>User consent.</b> People hesitate to let an aggregator access their data when security and privacy are not explained. They need a clear process that builds confidence and protects data.</p></div>
-      <div class="tension"><h3>Control vs. complexity</h3><p><b>Account management.</b> Linking, delinking and relinking are complex and confusing. Users need a simple system to manage connected accounts with ease.</p></div>
+      <div class="tension"><div class="tz-viz" aria-hidden="true"><span class="tz-n">01</span><span class="tz-ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></span><span class="tz-beam"><i class="tz-dot"></i></span><span class="tz-ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M5 12H3M21 12h-2M7 7L5.5 5.5M17 7l1.5-1.5"/><circle cx="12" cy="14" r="5"/></svg></span></div><h3>Discovery vs. effort</h3><p><b>Account auto-discovery.</b> Adding each bank account by hand is time-consuming, cumbersome and error-prone. Users need accounts identified and integrated automatically.</p></div>
+      <div class="tension"><div class="tz-viz" aria-hidden="true"><span class="tz-n">02</span><span class="tz-ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="4"/></svg></span><span class="tz-beam"><i class="tz-dot"></i></span><span class="tz-ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span></div><h3>Consent vs. trust</h3><p><b>User consent.</b> People hesitate to let an aggregator access their data when security and privacy are not explained. They need a clear process that builds confidence and protects data.</p></div>
+      <div class="tension"><div class="tz-viz" aria-hidden="true"><span class="tz-n">03</span><span class="tz-ic l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/></svg></span><span class="tz-beam"><i class="tz-dot"></i></span><span class="tz-ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><path d="M8 6h8M6 8v8M18 8v8M8 18h8M7.5 7.5l3 3M16.5 7.5l-3 3"/></svg></span></div><h3>Control vs. complexity</h3><p><b>Account management.</b> Linking, delinking and relinking are complex and confusing. Users need a simple system to manage connected accounts with ease.</p></div>
     </div>
     <p class="muted narrow" style="margin-top:32px"><b>North Star:</b> a person can always answer "who can see what, and how do I stop it?" in under 10 seconds.</p>
 
@@ -1871,32 +1871,9 @@ body.cs::before {
   </div>
 </section>
 
-<section id="system">
-  <div class="wrap">
-    <h2>A design system built for handoff</h2>
-    <p class="lead narrow">Every component was specified to the pixel so engineering could build without guessing.</p>
-    <div class="rows ds-bento">
-      <div class="row ds-t"><b>Typography</b><div class="ds-viz ds-type" aria-hidden="true"><span class="ds-aa">Aa</span><ul>
-<li><span style="font-size:16px;font-weight:700">Title 2</span><em>16 · Bold</em></li>
-<li><span style="font-size:14px">Page title</span><em>14 · Regular</em></li>
-<li><span style="font-size:14px">Body 1</span><em>14 · Regular</em></li>
-<li><span style="font-size:12px">Body 2</span><em>12 · Regular</em></li></ul></div><p>Roboto. Page title 14 Regular, Title 2 16 Bold, Body 1 14 Regular, Body 2 12 Regular. Weights: Bold, Medium, Regular, Light.</p></div>
-      <div class="row ds-c"><b>Colour</b><div class="ds-viz ds-col" aria-hidden="true"><div class="ds-grp"><small>Primary · Secondary</small><ul><li><i style="--c:#003B79"></i><span>003B79</span></li><li><i style="--c:#FF7D00"></i><span>FF7D00</span></li><li><i style="--c:#B0CEED"></i><span>B0CEED</span></li><li><i style="--c:#E3F1FF"></i><span>E3F1FF</span></li></ul></div><div class="ds-grp"><small>Greys</small><ul><li><i style="--c:#010D1A"></i><span>010D1A</span></li><li><i style="--c:#5F5F5F"></i><span>5F5F5F</span></li><li><i style="--c:#717274"></i><span>717274</span></li><li><i style="--c:#C4C4C4"></i><span>C4C4C4</span></li></ul></div><div class="ds-grp"><small>Status</small><ul><li><i style="--c:#20AB4C"></i><span>20AB4C</span></li><li><i style="--c:#EC1111"></i><span>EC1111</span></li><li><i style="--c:#EC7D11"></i><span>EC7D11</span></li></ul></div></div><p>Primary #003B79. Secondary #FF7D00, #B0CEED, #E3F1FF, #FFFFFF. Greys #010D1A, #5F5F5F, #717274, #C4C4C4. Status: success #20AB4C, error #EC1111, action #EC7D11. Light and dark tint scales for primary and secondary, plus linear gradients.</p></div>
-      <div class="row ds-m"><b>Components</b><div class="ds-viz ds-cmp" aria-hidden="true">
-<div class="ds-spec"><span class="ds-cta">Continue</span><em>342 × 56 · r14</em></div>
-<div class="ds-spec"><span class="ds-seg"><i class="on">Active</i><i>Paused</i></span><em>342 × 46</em></div>
-<div class="ds-spec"><span class="ds-toast"><i></i>Consent approved</span><em>350 × 48</em></div>
-<div class="ds-spec"><span class="ds-fab">+</span><em>FAB 65</em></div></div><p>Primary CTA 342×56, radius 14, 16px bold. Secondary CTA (light and disabled #7E7E7E). Segmented control 342×46. FAB 65px with 24px icon. Consent card 342×216, radius 10, 1px #E3F1FF border. Bank row 342×56. Bottom nav 390×68. Toasts 350×48 for success, error and action.</p></div>
-      <div class="row ds-a"><b>Assets</b><div class="ds-viz ds-ast" aria-hidden="true">
-<div class="ds-num"><b data-cnt="18">18</b><small>icons</small></div><div class="ds-num"><b data-cnt="8">8</b><small>bank tiles</small></div><div class="ds-num"><b data-cnt="3">3</b><small>illustrations</small></div>
-<div class="ds-tiles"><i style="--c:#004C8F">HDFC</i><i style="--c:#B02A30">ICICI</i><i style="--c:#22409A">SBI</i><i style="--c:#97144D">AXIS</i><i style="--c:#C2410C">BOB</i><i style="--c:#C8102E">KMB</i><i style="--c:#A2195B">PNB</i><i style="--c:#0369A1">CNRB</i></div></div><p>18 custom fintech icons, eight bank logo tiles (HDFC, ICICI, SBI, Axis, BOB, Kotak, PNB, Canara) at 53×53, and three custom illustrations for 404, connection lost and maintenance.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="success">
   <div class="wrap">
-    <h2>Product success</h2>
+    <h2>Where it landed</h2>
     <p class="lead narrow">CRIF Connect is live as an RBI-licensed Account Aggregator with a consumer app and web login, inside the consent-based data-sharing ecosystem the RBI framework created.</p>
     <h3 style="margin-top:8px">What I'm proudest of</h3>
     <ul class="narrow" style="margin-left:20px">
@@ -2112,7 +2089,7 @@ html[dir="rtl"] .ar, html[dir="rtl"] .brr::after { transform: scaleX(-1) rotate(
   });
 })();
 </script>
-<script src="./crif-app.js?v=4"></script>
+<script src="./crif-app.js?v=5"></script>
 <script src="./case-i18n.js?v=2" defer></script>
 </body>
 </html>

@@ -481,3 +481,21 @@
   }, { threshold: .2 });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* hero background follows the pointer */
+(function () {
+  var c = document.querySelector(".cover");
+  if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+  var raf = 0, x = 0, y = 0;
+  c.addEventListener("pointerenter", function () { c.classList.add("hov"); });
+  c.addEventListener("pointerleave", function () { c.classList.remove("hov"); c.style.setProperty("--ax", "0px"); c.style.setProperty("--ay", "0px"); });
+  c.addEventListener("pointermove", function (e) {
+    var r = c.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top;
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
+      c.style.setProperty("--ax", ((x / r.width - .5) * 40).toFixed(1) + "px"); c.style.setProperty("--ay", ((y / r.height - .5) * 30).toFixed(1) + "px");
+    });
+  });
+})();
