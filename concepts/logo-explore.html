@@ -1,0 +1,135 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>இ Logo Explorations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kavivanar&family=Arima:wght@300;700&family=Noto+Serif+Tamil:ital,wght@0,200;0,800;1,300&family=Baloo+Thambi+2:wght@700&family=Coiny&family=Mukta+Malar:wght@800&family=Pavanam&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root { --bg: #17110f; --card: #201715; --fg: #f6e9dd; --dim: #bba596; --line: rgba(246,233,221,.1); --coral: #ff6b57; --peach: #f6b08f; --sand: #e8d3bd; --plum: #8e5a7a; color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f4e7da; --card: #fbf2e9; --fg: #2a1a15; --dim: #6e5246; --line: rgba(42,26,21,.1); --coral: #c4362a; --peach: #d9825c; --sand: #a8785c; --plum: #7a3f63; color-scheme: light; } }
+:root[data-theme="light"] { --bg: #f4e7da; --card: #fbf2e9; --fg: #2a1a15; --dim: #6e5246; --line: rgba(42,26,21,.1); --coral: #c4362a; --peach: #d9825c; --sand: #a8785c; --plum: #7a3f63; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.55 "Instrument Sans", system-ui, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+h1 { margin: 0; font: 400 clamp(2rem, 4vw, 3rem)/1.05 "Instrument Serif", Georgia, serif; }
+h1 em { color: var(--coral); }
+header p { margin: 6px 0 0; color: var(--dim); max-width: 56ch; }
+.tools { display: flex; gap: 8px; }
+.tools button { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 500 14px "Instrument Sans", sans-serif; cursor: pointer; }
+.tools button:hover { background: var(--line); }
+button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { position: relative; display: grid; grid-template-rows: 220px auto; border-radius: 20px; background: var(--card); border: 1px solid var(--line); overflow: hidden; cursor: pointer; text-align: left; padding: 0; color: inherit; font: inherit; }
+.card:hover { border-color: color-mix(in srgb, var(--coral) 45%, transparent); }
+.stage { position: relative; display: grid; place-items: center; overflow: hidden; }
+.meta { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.num { font: 500 12px "IBM Plex Mono", monospace; color: var(--coral); letter-spacing: .1em; }
+.meta b { display: block; font-weight: 600; font-size: 15px; }
+.meta small { display: block; color: var(--dim); font-size: 12.5px; line-height: 1.4; }
+.nav { margin-left: auto; flex: none; display: grid; place-items: center; width: 52px; height: 40px; border-radius: 10px; border: 1px dashed var(--line); overflow: hidden; }
+.nav .g { font-size: 26px !important; }
+
+.g { display: inline-block; font-size: 128px; line-height: 1.35; padding: 0 .08em; color: var(--coral); }
+
+/* 01 handwritten write-in */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.v1 { font-family: "Kavivanar", serif; -webkit-mask: conic-gradient(from 200deg at 50% 54%, #000 var(--a), transparent calc(var(--a) + 1deg)); mask: conic-gradient(from 200deg at 50% 54%, #000 var(--a), transparent calc(var(--a) + 1deg)); animation: write 1.8s cubic-bezier(.55,0,.25,1) forwards; }
+@keyframes write { to { --a: 361deg; } }
+
+/* 02 hairline + light sweep */
+.v2 { font: 200 128px/1.35 "Noto Serif Tamil", serif; background: linear-gradient(100deg, var(--coral) 35%, #fff3e8 50%, var(--coral) 65%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sweep 3.2s ease-in-out infinite; }
+@keyframes sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* 03 bold, breathing */
+.v3 { font: 800 128px/1.35 "Noto Serif Tamil", serif; animation: breathe 3.4s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes breathe { 50% { transform: scale(1.06); opacity: .88; } }
+
+/* 04 italic glide */
+.v4 { font: italic 300 128px/1.35 "Noto Serif Tamil", serif; color: var(--fg); animation: glide 1.4s cubic-bezier(.2,.9,.2,1) both; }
+.v4 + .tick { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); transform: translate(46px, 34px); animation: pop .5s 1.1s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes glide { from { opacity: 0; transform: translateX(-30px) skewX(-10deg); filter: blur(6px); } }
+@keyframes pop { from { transform: translate(46px, 34px) scale(0); } }
+
+/* 05 neon */
+.v5 { font: 300 128px/1.35 "Arima", serif; color: #ffd9cf; text-shadow: 0 0 4px var(--coral), 0 0 14px var(--coral), 0 0 34px var(--coral); animation: flicker 4s linear infinite; }
+:root[data-theme="light"] .v5 { color: var(--coral); text-shadow: 0 0 12px color-mix(in srgb, var(--coral) 45%, transparent); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .v5 { color: var(--coral); text-shadow: 0 0 12px color-mix(in srgb, var(--coral) 45%, transparent); } }
+@keyframes flicker { 0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; } 20%, 63% { opacity: .45; } }
+
+/* 06 listening — letter sits on a living wave */
+.v6 { font: 400 112px/1.35 "Pavanam", serif; position: relative; z-index: 1; }
+.wave { position: absolute; left: 0; right: 0; top: 64%; height: 40px; }
+.wave path { fill: none; stroke: var(--peach); stroke-width: 1.4; opacity: .8; }
+.wave path + path { stroke: var(--coral); opacity: .6; }
+
+/* 07 riso duo-tone */
+.v7 { font: 700 128px/1.35 "Arima", serif; color: var(--coral); text-shadow: 6px 5px 0 color-mix(in srgb, var(--peach) 70%, transparent); animation: riso 3s ease-in-out infinite alternate; mix-blend-mode: normal; }
+@keyframes riso { to { text-shadow: -5px 4px 0 color-mix(in srgb, var(--plum) 75%, transparent); } }
+
+/* 08 playful bounce */
+.v8 { font: 700 128px/1.35 "Baloo Thambi 2", sans-serif; background: linear-gradient(180deg, var(--peach), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: bounce 2.4s cubic-bezier(.3,1.5,.5,1) infinite; transform-origin: 50% 100%; }
+@keyframes bounce { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-14px) rotate(-4deg); } 45% { transform: scaleY(.92) scaleX(1.05); } }
+
+/* 09 liquid fill */
+.v9 { font: 800 128px/1.35 "Mukta Malar", sans-serif; background: linear-gradient(0deg, var(--coral) 50%, color-mix(in srgb, var(--coral) 16%, transparent) 50%); background-size: 100% 200%; background-position: 0 0; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fill 2.6s cubic-bezier(.6,0,.3,1) forwards; }
+@keyframes fill { to { background-position: 0 100%; } }
+
+/* 10 soft orb glow behind (no outline) */
+.v10 { font: 400 120px/1.35 "Coiny", sans-serif; color: var(--fg); position: relative; z-index: 1; }
+.orb { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, var(--coral), transparent 70%); filter: blur(18px); opacity: .7; animation: orb 5s ease-in-out infinite; }
+@keyframes orb { 50% { transform: translate(14px, -8px) scale(1.15); opacity: .95; } }
+
+.chosen { outline: 2px solid var(--coral); outline-offset: -2px; }
+.toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); padding: 10px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .g, .orb, .tick { animation: none !important; --a: 361deg; } .v9 { background-position: 0 100%; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div><h1>Ten ways to write <em>இ</em></h1><p>Each card animates on load. Click a card to replay it. The small box on the right shows how it looks at menu size. Tell me the number you like, or two to mix.</p></div>
+    <div class="tools"><button type="button" id="replay">Replay all</button><button type="button" id="theme">Light / dark</button></div>
+  </header>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+(function () {
+  var V = [
+    ["Handwritten", "Brush letter that writes itself in, like a signature.", '<span class="g v1">இ</span>'],
+    ["Hairline", "Thin, elegant serif with a slow light sweep.", '<span class="g v2">இ</span>'],
+    ["Bold serif", "Confident heavy serif that breathes softly.", '<span class="g v3">இ</span>'],
+    ["Italic glide", "Slanted serif glides in, a coral dot lands like a full stop.", '<span class="g v4">இ</span><span class="tick"></span>'],
+    ["Neon", "Warm coral neon sign with a gentle flicker.", '<span class="g v5">இ</span>'],
+    ["Listening", "Letter resting on a living sound wave, ties to the hero.", '<svg class="wave" viewBox="0 0 300 40" preserveAspectRatio="none"><path/><path/></svg><span class="g v6">இ</span>'],
+    ["Riso duo-tone", "Print-style offset shadow that shifts between peach and plum.", '<span class="g v7">இ</span>'],
+    ["Playful", "Rounded and friendly, with a little bounce.", '<span class="g v8">இ</span>'],
+    ["Liquid fill", "Bold letter fills up with coral from the bottom.", '<span class="g v9">இ</span>'],
+    ["Glow", "Clean letter with a soft drifting coral light behind it.", '<span class="orb"></span><span class="g v10">இ</span>']
+  ];
+  var grid = document.getElementById("grid");
+  V.forEach(function (v, i) {
+    var n = String(i + 1).padStart(2, "0");
+    var b = document.createElement("button"); b.type = "button"; b.className = "card"; b.setAttribute("aria-label", "Option " + n + ": " + v[0] + ". Replay animation");
+    b.innerHTML = '<div class="stage">' + v[2] + '</div><div class="meta"><span class="num">' + n + '</span><span><b>' + v[0] + '</b><small>' + v[1] + '</small></span><span class="nav">' + v[2].replace(/class="g /g, 'class="g ').replace('<svg class="wave"', '<svg class="wave" style="display:none"').replace('<span class="orb"></span>', '').replace('<span class="tick"></span>', '') + '</span></div>';
+    b.onclick = function () { replay(b); };
+    grid.appendChild(b);
+  });
+  function replay(el) { el.querySelectorAll(".g, .tick, .orb").forEach(function (g) { g.style.animation = "none"; void g.offsetWidth; g.style.animation = ""; }); }
+  document.getElementById("replay").onclick = function () { replay(document); };
+  document.getElementById("theme").onclick = function () { var r = document.documentElement, dark = getComputedStyle(r).colorScheme.indexOf("dark") > -1; r.setAttribute("data-theme", dark ? "light" : "dark"); };
+  /* wave for option 06 */
+  var paths = document.querySelectorAll(".stage .wave path"), t0 = performance.now(), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function wave(now) {
+    var t = (now - t0) / 1000;
+    paths.forEach(function (p, k) {
+      var d = "";
+      for (var x = 0; x <= 300; x += 6) { var u = x / 300, env = Math.pow(Math.sin(Math.PI * u), 2), y = 20 + env * (9 + 5 * Math.sin(t * 2.1 + k)) * Math.sin(u * 18 + t * (k ? -2.4 : 2) + k * 1.4); d += (x ? "L" : "M") + x + " " + y.toFixed(1); }
+      p.setAttribute("d", d);
+    });
+    if (!reduce) requestAnimationFrame(wave);
+  }
+  requestAnimationFrame(wave);
+})();
+</script>
