@@ -646,24 +646,27 @@ function renderSkillMap(ICONS) {
   const tools = (G.find((g) => g.group === "Tools") || { items: [] }).items.length;
   const pad = (n) => String(n).padStart(2, "0");
   const icon = (g) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.group] || ICONS.Tools}</svg>`;
-  const C = 300, R = 168, r = 82;
+  const C = 300, R = 196, T = 34, NB = 256;
   const pt = (cx, cy, rad, deg) => [cx + rad * Math.cos((deg * Math.PI) / 180), cy + rad * Math.sin((deg * Math.PI) / 180)];
-  let svg = `<circle class="skm-orbit o1" cx="${C}" cy="${C}" r="${R}"/><circle class="skm-orbit o2" cx="${C}" cy="${C}" r="${R + r + 14}"/>`;
+  const arc = (a1, a2) => { const [x1, y1] = pt(C, C, R, a1), [x2, y2] = pt(C, C, R, a2); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${R} ${R} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
+  const GAP_G = 9, GAP_S = 1.8, per = (360 - GAP_G * G.length) / total;
+  let svg = `<circle class="skm-track" cx="${C}" cy="${C}" r="${R}"/>`;
+  let ang = -90 + GAP_G / 2;
   G.forEach((g, i) => {
-    const a = -90 + i * (360 / G.length);
-    const [gx, gy] = pt(C, C, R, a);
-    const n = g.items.length, spread = 150;
-    let items = "";
+    const start = ang, n = g.items.length;
+    let segs = "";
     g.items.forEach((it, k) => {
-      const ia = a - spread / 2 + (n === 1 ? spread / 2 : (spread * k) / (n - 1));
-      const [ix, iy] = pt(gx, gy, r, ia);
-      items += `<line class="skm-l2" x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}"/><circle class="skm-dot" data-k="${k}" cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="5.5"><title>${esc(tr(it))}</title></circle>`;
+      const a1 = ang + GAP_S / 2, a2 = ang + per - GAP_S / 2;
+      segs += `<path class="skm-seg" data-k="${k}" style="--k:${k}" d="${arc(a1, a2)}"><title>${esc(tr(it))}</title></path>`;
+      ang += per;
     });
-    svg += `<g class="skm-g" data-i="${i}" style="--c:${SKILL_META[i % 6].c};--cl:${SKILL_META[i % 6].l}">
-      <line class="skm-l1" x1="${C}" y1="${C}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}"/>${items}
-      <g class="skm-node" transform="translate(${gx.toFixed(1)} ${gy.toFixed(1)})" tabindex="-1" aria-hidden="true"><circle r="27"/><g transform="translate(-11 -11) scale(.92)">${(ICONS[g.group] || ICONS.Tools).replace(/<path/g, '<path class="skm-ip"').replace(/<circle/g, '<circle class="skm-ip"').replace(/<rect/g, '<rect class="skm-ip"')}</g></g></g>`;
+    const mid = (start + ang) / 2;
+    const [gx, gy] = pt(C, C, NB, mid);
+    ang += GAP_G;
+    svg += `<g class="skm-g" data-i="${i}" style="--c:${SKILL_META[i % 6].c};--cl:${SKILL_META[i % 6].l}">${segs}
+      <g class="skm-node" transform="translate(${gx.toFixed(1)} ${gy.toFixed(1)})"><circle r="25"/><g transform="translate(-11 -11) scale(.92)">${(ICONS[g.group] || ICONS.Tools).replace(/<path/g, '<path class="skm-ip"').replace(/<circle/g, '<circle class="skm-ip"').replace(/<rect/g, '<rect class="skm-ip"')}</g></g></g>`;
   });
-  svg += `<g class="skm-core"><circle cx="${C}" cy="${C}" r="64"/><text class="skm-cn" x="${C}" y="${C + 10}" text-anchor="middle">${pad(total)}</text><text class="skm-cl" x="${C}" y="${C + 34}" text-anchor="middle">${esc(tr("skills"))}</text></g>`;
+  svg += `<g class="skm-core"><circle cx="${C}" cy="${C}" r="128"/><text class="skm-cn" x="${C}" y="${C + 14}" text-anchor="middle">${pad(total)}</text><text class="skm-cl" x="${C}" y="${C + 46}" text-anchor="middle">${esc(tr("skills"))}</text></g>`;
   host.className = "skm";
   host.innerHTML = `
     <div class="skm-stats">
@@ -708,7 +711,7 @@ function renderSkillMap(ICONS) {
   });
   host.querySelector(".skm-map").addEventListener("click", (e) => { const g = e.target.closest(".skm-g"); if (g) select(+g.dataset.i, true); });
   panel.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) select(cur + +b.dataset.step, true); });
-  const hl = (k) => { const on = groups[cur]; on.querySelectorAll(".skm-dot").forEach((d) => d.classList.toggle("hl", d.dataset.k === k)); };
+  const hl = (k) => { const on = groups[cur]; on.querySelectorAll(".skm-seg").forEach((d) => d.classList.toggle("hl", d.dataset.k === k)); };
   panel.addEventListener("pointerover", (e) => { const li = e.target.closest("li[data-k]"); hl(li ? li.dataset.k : null); });
   panel.addEventListener("pointerleave", () => hl(null));
   host.addEventListener("pointerenter", () => { if (auto) { clearInterval(window.__skmTimer); host.classList.add("paused"); } });

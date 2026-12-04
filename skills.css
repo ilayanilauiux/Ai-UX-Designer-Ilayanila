@@ -38,34 +38,26 @@ html[dir="rtl"] .skm-prog { transform-origin: 100% 50%; }
   background: radial-gradient(60% 70% at 28% 50%, color-mix(in srgb, var(--c) 10%, transparent), transparent 70%), var(--surface); transition: background .6s; }
 .skm-map { margin: 0; width: 100%; max-width: 520px; justify-self: center; }
 .skm-map svg { display: block; width: 100%; height: auto; overflow: visible; }
-.skm-orbit { fill: none; stroke: var(--line); stroke-width: 1.2; }
-.skm-orbit.o1 { stroke-dasharray: 3 7; transform-origin: 300px 300px; animation: skm-spin 60s linear infinite; }
-.skm-orbit.o2 { stroke: color-mix(in srgb, var(--snow) 6%, transparent); }
-@keyframes skm-spin { to { transform: rotate(360deg); } }
+.skm-track { fill: none; stroke: color-mix(in srgb, var(--snow) 5%, transparent); stroke-width: 34; }
 .skm-g { cursor: pointer; color: var(--c); }
 html[data-theme="light"] .skm-g { color: var(--cl); }
-.skm-l1, .skm-l2 { stroke: currentColor; stroke-width: 1.2; opacity: .18; transition: opacity .4s, stroke-width .4s; }
-.skm-dot { fill: currentColor; opacity: .3; transform-box: fill-box; transform-origin: center; transition: opacity .4s, transform .4s cubic-bezier(.2,1.4,.4,1); }
-.skm-node circle { fill: color-mix(in srgb, currentColor 12%, var(--ink, #0b0c0e)); stroke: currentColor; stroke-width: 1.5; stroke-opacity: .5; transition: fill .4s, stroke-opacity .4s; }
+.skm-seg { fill: none; stroke: currentColor; stroke-width: 34; opacity: .22; transition: opacity .45s, stroke-width .45s cubic-bezier(.2,1.2,.4,1); }
+.skm-g:hover .skm-seg { opacity: .4; }
+.skm-g.on .skm-seg { opacity: 1; stroke-width: 46; transition-delay: calc(var(--k) * 35ms); }
+.skm-g.on .skm-seg.hl { stroke-width: 58; }
+.skm-node circle { fill: var(--ink, #0b0c0e); stroke: currentColor; stroke-width: 2; stroke-opacity: .35; transition: fill .4s, stroke-opacity .4s; }
 html[data-theme="light"] .skm-node circle { fill: #fff; }
-.skm-ip { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.skm-node { transition: opacity .4s; }
-.skm-g:not(.on) .skm-node { opacity: .7; }
-.skm-g:hover .skm-node { opacity: 1; }
-.skm-g.on .skm-l1 { opacity: .55; stroke-width: 1.6; stroke-dasharray: 4 6; animation: skm-flow 1.2s linear infinite; }
-.skm-g.on .skm-l2 { opacity: .45; }
-.skm-g.on .skm-dot { opacity: 1; transform: scale(1.25); }
-.skm-g.on .skm-dot.hl { transform: scale(2); filter: drop-shadow(0 0 6px currentColor); }
-.skm-g.on .skm-node circle { fill: currentColor; stroke-opacity: 1; filter: drop-shadow(0 0 14px color-mix(in srgb, currentColor 60%, transparent)); }
+.skm-ip { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.skm-g:not(.on) .skm-node { opacity: .75; }
+.skm-g.on .skm-node circle { fill: currentColor; stroke-opacity: 1; filter: drop-shadow(0 0 14px color-mix(in srgb, currentColor 55%, transparent)); }
 .skm-g.on .skm-ip { stroke: var(--ink, #0b0c0e); }
 html[data-theme="light"] .skm-g.on .skm-ip { stroke: #fff; }
-@keyframes skm-flow { to { stroke-dashoffset: -20; } }
-.skm-core circle { fill: var(--ink, #0b0c0e); stroke: color-mix(in srgb, var(--acc) 45%, transparent); stroke-width: 1.5; transition: stroke .5s; }
-html[data-theme="light"] .skm-core circle { fill: #fff; }
-.skm-cn { font: 700 46px/1 "Bricolage Grotesque", system-ui, sans-serif; fill: var(--snow); letter-spacing: -0.03em; }
-.skm-cl { font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; fill: var(--snow-dim); }
-/* intro: dots pop in */
-.skm:not(.in) .skm-dot { opacity: 0; transform: scale(0); }
+.skm-core circle { fill: radial-gradient(circle, red, blue); fill: color-mix(in srgb, var(--acc) 7%, var(--ink, #0b0c0e)); stroke: none; transition: fill .5s; }
+html[data-theme="light"] .skm-core circle { fill: color-mix(in srgb, var(--cl) 6%, #fff); }
+.skm-cn { font: 700 92px/1 "Bricolage Grotesque", system-ui, sans-serif; fill: var(--snow); letter-spacing: -0.04em; }
+.skm-cl { font: 500 15px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; fill: var(--snow-dim); }
+/* intro: segments sweep in */
+.skm:not(.in) .skm-seg { opacity: 0; }
 
 .skm-panel { display: grid; gap: 18px; min-width: 0; }
 .skm-ph { display: flex; align-items: center; gap: 14px; }
@@ -108,6 +100,7 @@ html[dir="rtl"] .skm-nav svg { transform: scaleX(-1); }
   .skm-desc { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skm-orbit.o1, .skm-g.on .skm-l1, .skm-chips li { animation: none; }
-  .skm:not(.in) .skm-dot { opacity: .3; transform: none; }
+  .skm-chips li { animation: none; }
+  .skm:not(.in) .skm-seg { opacity: .22; }
+  .skm-seg { transition: none; }
 }
