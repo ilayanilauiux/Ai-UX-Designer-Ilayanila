@@ -1,7 +1,7 @@
 /* Hero: interactive "studio" — wireframe ⟷ shipped scrubber, systems redlines, AI explanation */
 .hero.hx {
   --w-bg: #0f1216; --w-panel: #151a20; --w-line: rgba(255,255,255,.08); --w-fg: #eef1f4; --w-dim: #8b96a3; --w-acc: #00ff87; --w-ai: #8b93ff; --w-wire: rgba(238,241,244,.18);
-  display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(28px, 4vw, 64px);
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(28px, 4vw, 64px);
   min-height: min(860px, calc(100svh - 80px)); padding: var(--s-6) 0 var(--s-5);
 }
 html[data-theme="light"] .hero.hx { --w-bg: #ffffff; --w-panel: #f4f6f8; --w-line: rgba(15,20,30,.09); --w-fg: #10151c; --w-dim: #5b6676; --w-acc: #046338; --w-ai: #4b4fd6; --w-wire: rgba(16,21,28,.16); }
@@ -13,9 +13,11 @@ html[data-theme="light"] .hero.hx { --w-bg: #ffffff; --w-panel: #f4f6f8; --w-lin
 .hx-spot { position: absolute; inset: 0; background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 40%), var(--glow), transparent 65%); transition: background .2s; }
 
 /* copy */
-.hx-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); min-width: 0; }
-.hero.hx h1 { font-size: clamp(2.25rem, 3.7vw, 3.35rem); max-width: 17ch; text-wrap: balance; }
-.hero.hx .hook { max-width: 46ch; margin: 0; }
+.hx-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.hero.hx .hero-meta, .hero.hx .greeting, .hero.hx .currently { margin: 0; }
+.hero.hx .cta-row { margin-top: 8px; }
+.hero.hx h1 { margin: 0; font-size: clamp(2.25rem, 3.4vw, 3.1rem); line-height: 1.04; max-width: 18ch; text-wrap: balance; }
+.hero.hx .hook { max-width: 44ch; margin: 0; font-size: clamp(1rem, 1.15vw, 1.075rem); line-height: 1.6; }
 .hero.hx .badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero.hx .badges .badge:nth-child(n+4) { display: none; }
 
@@ -196,3 +198,5 @@ html[dir="rtl"] .hx-stage { direction: ltr; }
   .hx-tilt, .hx-cur, .hx-float, .hx-explain { transition: none; }
   .hx-live i, .hx-prompt .caret { animation: none; }
 }
+
+@media (min-width: 1360px) { .hx-tilt { width: calc(100% + 56px); } html[dir="rtl"] .hx-tilt { margin-left: -56px; } }
