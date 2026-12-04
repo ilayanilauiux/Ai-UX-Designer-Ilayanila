@@ -1,0 +1,200 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hero concept — The listening line</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #17110f; --bg-2: #221816; --fg: #f6e9dd; --dim: #bba596; --faint: rgba(246,233,221,.12);
+  --coral: #ff6b57; --coral-ink: #1a0f0d; --peach: #f6b08f; --sand: #e8d3bd; --haze-a: rgba(255,107,87,.20); --haze-b: rgba(246,176,143,.12);
+  --blend: lighter; color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f4e7da; --bg-2: #efdccb; --fg: #2a1a15; --dim: #6e5246; --faint: rgba(42,26,21,.12); --coral: #c4362a; --coral-ink: #fff7f2; --peach: #d9825c; --sand: #a8785c; --haze-a: rgba(232,92,70,.20); --haze-b: rgba(255,214,190,.55); --blend: source-over; color-scheme: light; } }
+:root[data-theme="light"] { --bg: #f4e7da; --bg-2: #efdccb; --fg: #2a1a15; --dim: #6e5246; --faint: rgba(42,26,21,.12); --coral: #c4362a; --coral-ink: #fff7f2; --peach: #d9825c; --sand: #a8785c; --haze-a: rgba(232,92,70,.20); --haze-b: rgba(255,214,190,.55); --blend: source-over; color-scheme: light; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.6 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 20px 28px; }
+
+/* haze + city bokeh */
+.haze { position: absolute; inset: -20%; z-index: -2; pointer-events: none;
+  background: radial-gradient(40% 35% at 50% 62%, var(--haze-a), transparent 70%), radial-gradient(45% 40% at 18% 30%, var(--haze-b), transparent 70%), radial-gradient(40% 35% at 85% 20%, var(--haze-b), transparent 70%);
+  animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(3%, -2%, 0) scale(1.06); } }
+.bokeh { position: absolute; inset: auto 0 0; height: 46%; z-index: -1; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
+.bokeh i { position: absolute; border-radius: 50%; background: var(--peach); filter: blur(10px); opacity: .12; animation: glow 9s ease-in-out infinite alternate; }
+@keyframes glow { to { opacity: .26; } }
+
+nav { display: flex; align-items: center; gap: 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; font-weight: 600; letter-spacing: .08em; font-size: 13px; }
+.logo svg { color: var(--coral); }
+nav .links { display: flex; gap: 26px; margin-left: auto; }
+nav .links a { color: var(--dim); text-decoration: none; font-size: 14.5px; transition: color .2s; }
+nav .links a:hover { color: var(--fg); }
+.icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--faint); background: transparent; color: var(--fg); cursor: pointer; }
+.icon-btn:focus-visible, .btn:focus-visible, .listen:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; gap: 22px; max-width: 1200px; width: 100%; margin: 0 auto; padding-block: 40px 10px; }
+.kicker { margin: 0; font: 500 12px/1.4 "IBM Plex Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+.kicker b { color: var(--coral); font-weight: 500; }
+h1 { margin: 0; max-width: 17ch; font: 400 clamp(2.6rem, 6.4vw, 5.6rem)/1.02 "Instrument Serif", Georgia, serif; letter-spacing: -.015em; text-wrap: balance; }
+h1 .w { display: inline-block; opacity: .14; filter: blur(5px); transform: translateY(6px); transition: opacity .7s ease, filter .7s ease, transform .7s ease, color .7s ease; }
+h1 .w.on { opacity: 1; filter: none; transform: none; }
+h1 .w.now { color: var(--coral); }
+h1 .w.it { font-style: italic; }
+.cap { margin: 0; min-height: 1.6em; font: 400 15px/1.6 "Instrument Sans", sans-serif; color: var(--dim); }
+.cap em { font-style: normal; color: var(--fg); }
+
+.line-wrap { position: relative; justify-self: stretch; margin-inline: calc(50% - 50vw); height: clamp(120px, 20vh, 200px); margin-block: 4px; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.whisper { position: absolute; left: 0; top: 0; padding: 7px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg-2) 85%, transparent); border: 1px solid var(--faint); color: var(--fg);
+  font: 400 italic 17px/1.2 "Instrument Serif", serif; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -140%); transition: opacity .5s ease; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.whisper.show { opacity: 1; }
+
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+.btn { display: inline-flex; align-items: center; height: 50px; padding: 0 26px; border-radius: 999px; font: 600 15.5px/1 "Instrument Sans", sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s, background-color .2s; }
+.btn.pri { background: var(--coral); color: var(--coral-ink); border: 0; }
+.btn.pri:hover { transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--faint); }
+.btn.ghost:hover { background: var(--faint); }
+.listen { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px 0 8px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--coral) 55%, transparent); background: transparent; color: var(--fg); font: 500 14.5px/1 "Instrument Sans", sans-serif; cursor: pointer; }
+.listen .dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--coral) 18%, transparent); color: var(--coral); }
+.listen small { color: var(--dim); font-size: 12.5px; }
+
+.foot { display: flex; justify-content: space-between; gap: 16px; max-width: 1200px; width: 100%; margin: 0 auto; font: 500 11.5px/1.5 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.foot span:last-child { text-align: right; }
+.note { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--faint); color: var(--dim); font-size: 12.5px; max-width: calc(100vw - 32px); text-align: center; }
+.note[hidden] { display: none; }
+
+@media (max-width: 720px) {
+  nav .links { display: none; }
+  nav .icon-btn { margin-left: auto; }
+  .stage { gap: 18px; padding-top: 28px; }
+  .foot { flex-direction: column; gap: 4px; }
+  .foot span:last-child { text-align: left; }
+  .btn { height: 48px; padding: 0 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haze, .bokeh i { animation: none; }
+  h1 .w { opacity: 1; filter: none; transform: none; transition: none; }
+}
+</style>
+
+<section class="hero">
+  <div class="haze" aria-hidden="true"></div>
+  <div class="bokeh" aria-hidden="true"></div>
+  <nav>
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 22V10M14 22V10l4.5 7L23 10v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ILAYANILA M</a>
+    <div class="links"><a href="#">About</a><a href="#">Work</a><a href="#">Skills</a><a href="#">Experience</a></div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </nav>
+
+  <div class="stage">
+    <p class="kicker">Hey, I’m Ilayanila <b>·</b> Senior Product Designer &amp; AI Experience Engineer</p>
+    <h1 id="h" aria-label="I design enterprise software and AI features people can actually trust."></h1>
+    <p class="cap" id="cap" aria-live="off"></p>
+    <div class="line-wrap" id="lw"><canvas id="c" aria-hidden="true"></canvas><span class="whisper" id="wh" aria-hidden="true"></span></div>
+    <div class="row">
+      <a class="btn pri" href="#">View selected work</a>
+      <a class="btn ghost" href="#">Let’s talk</a>
+      <button class="listen" id="listen" type="button"><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span>Hear my intro <small>· 0:20</small></span></button>
+    </div>
+  </div>
+
+  <div class="foot"><span>Chennai, India · Open to USA, Europe, UAE</span><span>Currently at Simplify VMS</span></div>
+</section>
+<p class="note" id="note" hidden>Concept preview: this button will play your own recorded voice. For now it replays the spoken captions.</p>
+
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  document.getElementById("theme").onclick = function () {
+    var dark = getComputedStyle(root).colorScheme.indexOf("dark") > -1;
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  };
+
+  /* bokeh city lights */
+  var bk = document.querySelector(".bokeh");
+  for (var i = 0; i < 26; i++) { var b = document.createElement("i"), s = 8 + Math.random() * 34; b.style.cssText = "width:" + s + "px;height:" + s + "px;left:" + Math.random() * 100 + "%;bottom:" + Math.random() * 70 + "%;animation-delay:-" + Math.random() * 9 + "s"; bk.appendChild(b); }
+
+  /* headline as spoken captions */
+  var text = "I design enterprise software and AI features people can actually trust.";
+  var italic = { "AI": 1, "features": 1, "people": 1, "can": 1, "actually": 1, "trust.": 1 };
+  var h = document.getElementById("h"), words = [];
+  text.split(" ").forEach(function (w, i) {
+    var s = document.createElement("span"); s.className = "w" + (italic[w] ? " it" : ""); s.textContent = w; s.setAttribute("aria-hidden", "true");
+    h.appendChild(s); if (i < text.split(" ").length - 1) h.appendChild(document.createTextNode(" ")); words.push(s);
+  });
+  var cap = document.getElementById("cap");
+  var lines = ["9+ years in enterprise SaaS, fintech and logistics.", "Explainable AI that shows its reasoning.", "Every screen accessible to WCAG 2.1."];
+  var speak = 0, timers = [];
+  function say() {
+    timers.forEach(clearTimeout); timers = [];
+    words.forEach(function (w) { w.classList.remove("on", "now"); });
+    cap.textContent = "";
+    if (reduce) { words.forEach(function (w) { w.classList.add("on"); }); cap.innerHTML = "<em>" + lines[0] + "</em>"; return; }
+    var t = 500;
+    words.forEach(function (w, i) {
+      var d = 230 + w.textContent.length * 38 + (/[.,]$/.test(w.textContent) ? 260 : 0);
+      timers.push(setTimeout(function () { if (i) words[i - 1].classList.remove("now"); w.classList.add("on", "now"); speak = 1; }, t));
+      t += d;
+    });
+    timers.push(setTimeout(function () { words[words.length - 1].classList.remove("now"); speak = 0; }, t + 200));
+    lines.forEach(function (l, i) {
+      timers.push(setTimeout(function () { cap.innerHTML = "<em>" + l + "</em>"; speak = .55; }, t + 900 + i * 2600));
+      timers.push(setTimeout(function () { speak = 0; }, t + 2300 + i * 2600));
+    });
+  }
+  say();
+  document.getElementById("listen").onclick = function () { var n = document.getElementById("note"); n.hidden = false; setTimeout(function () { n.hidden = true; }, 4200); say(); };
+
+  /* the listening line */
+  var c = document.getElementById("c"), lw = document.getElementById("lw"), ctx = c.getContext("2d"), W, H, dpr;
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = lw.clientWidth; H = lw.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener("resize", size);
+  var px = -1, near = 0, nearT = 0, amp = 0, ampT = 0, t0 = performance.now();
+  var wh = document.getElementById("wh"), whisper = ["Hello.", "I noticed you.", "9+ years of enterprise UX", "PEAK Matrix Leader · 2026", "AI people can trust", "Accessible by default"], wi = 0, lastW = 0;
+  function pointer(e) {
+    var r = lw.getBoundingClientRect(), y = e.clientY - r.top;
+    px = e.clientX - r.left; nearT = Math.max(0, 1 - Math.abs(y - H / 2) / (H * 1.4));
+    if (nearT > .55 && performance.now() - lastW > 2600) { lastW = performance.now(); wh.textContent = whisper[wi++ % whisper.length]; wh.classList.add("show"); setTimeout(function () { wh.classList.remove("show"); }, 1900); }
+    wh.style.left = px + "px"; wh.style.top = (H / 2) + "px";
+  }
+  addEventListener("pointermove", pointer);
+  document.addEventListener("pointerleave", function () { nearT = 0; });
+  var cs = getComputedStyle(root);
+  var strands = [
+    { col: "--coral", a: 1, k: 1.0, w: 1.0, ph: 0, lw: 2 },
+    { col: "--peach", a: .75, k: 1.35, w: -.8, ph: 1.7, lw: 1.4 },
+    { col: "--sand", a: .55, k: .8, w: .6, ph: 3.1, lw: 1.1 },
+    { col: "--coral", a: .45, k: 1.8, w: -1.2, ph: 4.4, lw: 1 }
+  ];
+  function frame(now) {
+    var t = (now - t0) / 1000;
+    near += (nearT - near) * .06;
+    ampT = .18 + speak * (.55 + .45 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 3.1))) + near * .5;
+    amp += (ampT - amp) * .08;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = getComputedStyle(root).getPropertyValue("--blend").trim() || "source-over";
+    var s2 = getComputedStyle(root);
+    strands.forEach(function (s) {
+      ctx.beginPath();
+      for (var x = 0; x <= W; x += 4) {
+        var u = x / W, env = Math.pow(Math.sin(Math.PI * u), 2);
+        var bump = px < 0 ? 0 : Math.exp(-Math.pow((x - px) / (W * .12), 2)) * near * 1.6;
+        var a = (H * .34) * s.a * (env * amp + bump * .6);
+        var y = H / 2 + a * Math.sin(u * Math.PI * 4 * s.k + t * 1.6 * s.w + s.ph) * Math.cos(u * Math.PI * 1.3 - t * .5 * s.w);
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.strokeStyle = s2.getPropertyValue(s.col).trim(); ctx.globalAlpha = .55 + .35 * s.a; ctx.lineWidth = s.lw;
+      ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 12; ctx.stroke();
+    });
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
