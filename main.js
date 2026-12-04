@@ -630,7 +630,7 @@ function bindCardFx() {
 
 /* ---------- Skills: interactive skill map (constellation + detail panel) ---------- */
 const SKILL_META = [
-  { c: "#00ff87", l: "#046338", d: "Structure first: information architecture and flows, then responsive, high-fidelity interfaces." },
+  { c: "var(--skm0, #00ff87)", l: "var(--skm0l, #046338)", d: "Structure first: information architecture and flows, then responsive, high-fidelity interfaces." },
   { c: "#60a5fa", l: "#1d4ed8", d: "Research, audits and testing that decide what gets built, and why." },
   { c: "#a78bfa", l: "#6d28d9", d: "Scalable design systems with accessibility (WCAG 2.1) built in from the start." },
   { c: "#fbbf24", l: "#92400e", d: "Leading designers, mentoring, and running reviews with product and engineering." },

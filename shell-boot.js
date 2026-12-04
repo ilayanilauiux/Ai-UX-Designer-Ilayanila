@@ -12,6 +12,7 @@
   d.lang = lang;
   var hasI18n = !!document.querySelector('script[src*="i18n.js"]') || /index\.html$|\/$|case\.html|crif-connect\.html|simplify-vms|contingent-workforce|designing-trust|shift-management/.test(location.pathname);
   d.dir = lang === "ar" && hasI18n ? "rtl" : "ltr";
+  try { if (localStorage.getItem("voice") === "on") d.setAttribute("data-voice", "on"); } catch (e) {}
   d.classList.add("sh-on");
   var f = document.createElement("link");
   f.rel = "stylesheet";

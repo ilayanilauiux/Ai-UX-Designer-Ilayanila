@@ -82,6 +82,8 @@
     var pad = padMap[path];
     if (pad) { var sp = doc.createElement("div"); sp.className = "sh-pad"; sp.style.height = pad + "px"; doc.body.insertBefore(sp, doc.body.firstChild); }
     wire();
+    if (!doc.querySelector('link[href*="voice.css"]')) { var vl = doc.createElement("link"); vl.rel = "stylesheet"; vl.href = "./voice.css?v=1"; doc.head.appendChild(vl); }
+    if (!doc.querySelector('script[src*="voice.js"]')) { var vs = doc.createElement("script"); vs.src = "./voice.js?v=1"; vs.defer = true; doc.body.appendChild(vs); }
     if (isHome) homeSpy();
     var late = function () {
       links = harvest();

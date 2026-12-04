@@ -1,0 +1,74 @@
+/* Voice mode: optional listen + talk layer. Turning it on also switches the palette from green to the warm coral "voice" theme. */
+html[data-voice="on"]:not([data-theme="light"]) {
+  --ink: #17110f; --ink-2: #221816; --snow: #f6e9dd; --snow-dim: rgba(246, 233, 221, 0.66);
+  --em: #ff6b57; --em-dim: rgba(255, 107, 87, 0.14); --em-line: rgba(255, 107, 87, 0.45); --glow: rgba(255, 107, 87, 0.12);
+  --line: rgba(246, 233, 221, 0.1); --glass: rgba(23, 17, 15, 0.62); --glass-strong: rgba(23, 17, 15, 0.82); --card: #201715;
+  --surface: rgba(246, 233, 221, 0.03); --chip: rgba(246, 233, 221, 0.045); --track: rgba(246, 233, 221, 0.08);
+  --vx-peach: #f6b08f; --vx-plum: #6b3a55;
+  --sh-bg: rgba(23,17,15,.86); --sh-bg-solid: #17110f; --sh-ink: #f6e9dd; --sh-dim: rgba(246,233,221,.66); --sh-line: rgba(246,233,221,.13); --sh-hover: rgba(246,233,221,.08); --sh-acc: #ff6b57; --sh-acc-ink: #1a0f0d;
+}
+html[data-voice="on"][data-theme="light"] {
+  --ink: #f4e7da; --ink-2: #efdccb; --snow: #2a1a15; --snow-dim: rgba(42, 26, 21, 0.78);
+  --em: #b3301f; --em-dim: rgba(179, 48, 31, 0.1); --em-line: rgba(179, 48, 31, 0.45); --glow: rgba(232, 92, 70, 0.16);
+  --line: rgba(42, 26, 21, 0.1); --glass: rgba(251, 242, 233, 0.88); --glass-strong: #fbf2e9; --card: #fbf2e9;
+  --surface: #fbf2e9; --chip: #fbf2e9; --track: rgba(42, 26, 21, 0.08);
+  --vx-peach: #d9825c; --vx-plum: #b98aa0;
+  --sh-bg: rgba(251,242,233,.9); --sh-bg-solid: #fbf2e9; --sh-ink: #2a1a15; --sh-dim: rgba(42,26,21,.72); --sh-line: rgba(42,26,21,.14); --sh-hover: rgba(42,26,21,.06); --sh-acc: #b3301f; --sh-acc-ink: #fff7f2;
+}
+html[data-voice="on"] body { background-color: var(--ink); transition: background-color .5s ease; }
+html[data-voice="on"] .hero.hx { --w-acc: var(--em); --w-bg: #1c1412; --w-panel: #241a17; }
+html[data-voice="on"][data-theme="light"] .hero.hx { --w-bg: #fffaf4; --w-panel: #f6eadf; }
+html[data-voice="on"] { --skm0: #ff6b57; --skm0l: #b3301f; }
+
+/* nav toggle */
+.vx-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--sh-line, var(--line)); background: var(--sh-hover, transparent); color: var(--sh-ink, var(--snow)); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s; }
+.vx-toggle:hover { border-color: var(--sh-acc, var(--em)); }
+.vx-toggle:focus-visible { outline: 2px solid var(--em); outline-offset: 3px; }
+.vx-toggle svg { width: 18px; height: 18px; }
+.vx-toggle[aria-pressed="true"] { background: var(--sh-acc, var(--em)); border-color: var(--sh-acc, var(--em)); color: var(--sh-acc-ink, var(--ink)); }
+.vx-toggle i { transform-origin: 50% 50%; }
+.vx-toggle[aria-pressed="true"] rect { animation: vx-bar 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.vx-toggle[aria-pressed="true"] rect:nth-child(2) { animation-delay: -.3s; } .vx-toggle[aria-pressed="true"] rect:nth-child(3) { animation-delay: -.6s; } .vx-toggle[aria-pressed="true"] rect:nth-child(4) { animation-delay: -.15s; }
+@keyframes vx-bar { 50% { transform: scaleY(.45); } }
+
+/* dock */
+.vx-dock { position: fixed; left: 50%; bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px)); z-index: 90; display: flex; align-items: center; gap: 12px; width: min(620px, calc(100vw - 32px)); padding: 8px 8px 8px 10px; border-radius: 999px;
+  background: var(--glass-strong); border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .02); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  transform: translate(-50%, 0); transition: opacity .4s var(--ease, ease), transform .5s var(--ease, ease); }
+.vx-dock[hidden] { display: flex !important; opacity: 0; transform: translate(-50%, 24px); pointer-events: none; visibility: hidden; }
+.vx-orb { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; transform: scale(var(--lvl, 1)); transition: transform .18s ease-out;
+  background: radial-gradient(60% 60% at 35% 30%, var(--vx-peach), transparent 62%), radial-gradient(70% 70% at 70% 75%, var(--em), transparent 70%), radial-gradient(circle, color-mix(in srgb, var(--em) 70%, var(--vx-plum)), var(--vx-plum) 75%);
+  box-shadow: 0 0 22px 2px color-mix(in srgb, var(--em) 40%, transparent); }
+.vx-orb::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--em); opacity: 0; }
+.vx-dock[data-state="mic"] .vx-orb::after { animation: vx-ring 1.3s ease-out infinite; }
+@keyframes vx-ring { from { opacity: .8; transform: scale(.85); } to { opacity: 0; transform: scale(1.35); } }
+.vx-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.vx-state { font: 500 10.5px/1.3 "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--em); }
+.vx-cap { font-size: 14px; line-height: 1.35; color: var(--snow); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.vx-btns { display: flex; gap: 4px; flex: none; }
+.vx-btn { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 0; background: transparent; color: var(--snow); cursor: pointer; transition: background-color .2s, color .2s; }
+.vx-btn:hover { background: var(--chip); }
+.vx-btn:focus-visible { outline: 2px solid var(--em); outline-offset: 1px; }
+.vx-btn svg { width: 19px; height: 19px; }
+.vx-btn.pri { background: var(--em); color: var(--ink); }
+.vx-btn.pri:hover { background: color-mix(in srgb, var(--em) 88%, var(--snow)); }
+.vx-btn[aria-pressed="true"] { background: var(--em-dim); color: var(--em); }
+.vx-btn[hidden] { display: none; }
+
+/* what is being read */
+.vx-now { outline: 2px solid var(--em-line); outline-offset: 6px; border-radius: 6px; background: var(--em-dim); transition: outline-color .3s, background-color .3s; }
+
+@media (max-width: 560px) {
+  .vx-dock { gap: 8px; padding: 6px 6px 6px 8px; border-radius: 26px; }
+  .vx-orb { width: 34px; height: 34px; }
+  .vx-btn { width: 40px; height: 40px; }
+  .vx-cap { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-orb { transition: none; transform: none; }
+  .vx-dock[data-state="mic"] .vx-orb::after, .vx-toggle rect { animation: none !important; }
+}
+html[data-voice="on"] .pulse { animation-name: vx-pulse; box-shadow: 0 0 0 0 rgba(255, 107, 87, .7); }
+@keyframes vx-pulse { 70% { box-shadow: 0 0 0 10px rgba(255, 107, 87, 0); } }
+html[data-voice="on"] .ital { background-image: linear-gradient(100deg, var(--em), var(--vx-peach)); }
+html[data-voice="on"][data-theme="light"] .ital { background-image: linear-gradient(100deg, var(--em), #b4561f); }
