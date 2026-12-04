@@ -18,7 +18,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B0C0E'/%3E%3Cpath d='M9 22V10M14 22V10l4.5 7L23 10v12' fill='none' stroke='%2300FF87' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./styles.css?v=type3" />
     <link rel="stylesheet" href="./enhance.css?v=c14" />
-    <link rel="stylesheet" href="./skills.css?v=1" />
+    <link rel="stylesheet" href="./skills.css?v=2" />
+    <link rel="stylesheet" href="./hero.css?v=1" />
     <script>
       try {
         if (null === "light") {
@@ -81,21 +82,71 @@
     </aside>
 
     <main id="top">
-      <section class="hero" data-hero>
-        <div class="hero-meta">
-          <p class="kicker" data-kicker></p>
+      <section class="hero hx" data-hero>
+        <div class="hx-bg" aria-hidden="true"><span class="hx-gridbg"></span><span class="hx-spot"></span></div>
+        <div class="hx-copy">
+          <div class="hero-meta"><p class="kicker" data-kicker></p></div>
+          <p class="greeting" data-greeting></p>
+          <h1 class="kinetic" data-headline></h1>
+          <p class="currently" data-currently></p>
+          <p class="hook" data-hook></p>
+          <div class="cta-row">
+            <a class="btn btn-primary" data-magnetic href="#work" data-i18n="View selected work">View selected work</a>
+            <button class="btn btn-ghost" data-magnetic data-open-modal data-i18n="Let’s talk">Let’s talk</button>
+          </div>
+          <div class="badges" data-badges></div>
         </div>
-        <p class="greeting" data-greeting></p>
-        <h1 class="kinetic" data-headline></h1>
-        <p class="currently" data-currently></p>
-        <p class="hook" data-hook></p>
-        <div class="badges" data-badges></div>
-        <div class="cta-row">
-          <a class="btn btn-primary" data-magnetic href="#work" data-i18n="View selected work">View selected work</a>
-          <button class="btn btn-ghost" data-magnetic data-open-modal data-i18n="Let’s talk">Let’s talk</button>
+
+        <div class="hx-stage" data-hx>
+          <div class="hx-tilt">
+            <div class="hx-win">
+              <div class="hx-chrome"><i></i><i></i><i></i><span class="hx-title">talent.app / shortlist</span>
+                <span class="hx-live" aria-hidden="true"><i></i><span data-hx-live>Wireframe → Shipped</span></span></div>
+              <div class="hx-canvas" data-hx-canvas>
+                <div class="hx-scale">
+                  <div class="hx-ui shipped" aria-hidden="true"><div class="hx-side"><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="hx-main">
+              <div class="hx-top"><b class="t">Candidate shortlist</b><span class="hx-chip t">Product design</span><span class="hx-chip t">Remote</span><span class="hx-btn t">Share</span></div>
+              <div class="hx-kpis"><div><small class="t">Open roles</small><b class="t">12</b></div><div><small class="t">In review</small><b class="t">48</b></div><div><small class="t">Time to shortlist</small><b class="t">4.2d</b></div></div>
+              <div class="hx-table"><div class="hx-tr top" data-row="0"><span class="hx-av t">PS</span><span class="hx-who"><b class="t">Priya Shah</b><small class="t">Senior Product Designer</small></span><span class="hx-ring" style="--v:92"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">92</b></span><span class="hx-pill ok t">Shortlisted</span></div><div class="hx-tr" data-row="1"><span class="hx-av t">AK</span><span class="hx-who"><b class="t">Arjun Kumar</b><small class="t">UX Researcher</small></span><span class="hx-ring" style="--v:88"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">88</b></span><span class="hx-pill rv t">In review</span></div><div class="hx-tr" data-row="2"><span class="hx-av t">ML</span><span class="hx-who"><b class="t">Maya Lee</b><small class="t">Design Systems Lead</small></span><span class="hx-ring" style="--v:81"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">81</b></span><span class="hx-pill rv t">In review</span></div><div class="hx-tr" data-row="3"><span class="hx-av t">RN</span><span class="hx-who"><b class="t">Rahul Nair</b><small class="t">Interaction Designer</small></span><span class="hx-ring" style="--v:74"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">74</b></span><span class="hx-pill nw t">New</span></div></div>
+            </div></div>
+                  <div class="hx-ui wire" aria-hidden="true"><div class="hx-side"><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="hx-main">
+              <div class="hx-top"><b class="t">Candidate shortlist</b><span class="hx-chip t">Product design</span><span class="hx-chip t">Remote</span><span class="hx-btn t">Share</span></div>
+              <div class="hx-kpis"><div><small class="t">Open roles</small><b class="t">12</b></div><div><small class="t">In review</small><b class="t">48</b></div><div><small class="t">Time to shortlist</small><b class="t">4.2d</b></div></div>
+              <div class="hx-table"><div class="hx-tr top" data-row="0"><span class="hx-av t">PS</span><span class="hx-who"><b class="t">Priya Shah</b><small class="t">Senior Product Designer</small></span><span class="hx-ring" style="--v:92"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">92</b></span><span class="hx-pill ok t">Shortlisted</span></div><div class="hx-tr" data-row="1"><span class="hx-av t">AK</span><span class="hx-who"><b class="t">Arjun Kumar</b><small class="t">UX Researcher</small></span><span class="hx-ring" style="--v:88"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">88</b></span><span class="hx-pill rv t">In review</span></div><div class="hx-tr" data-row="2"><span class="hx-av t">ML</span><span class="hx-who"><b class="t">Maya Lee</b><small class="t">Design Systems Lead</small></span><span class="hx-ring" style="--v:81"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">81</b></span><span class="hx-pill rv t">In review</span></div><div class="hx-tr" data-row="3"><span class="hx-av t">RN</span><span class="hx-who"><b class="t">Rahul Nair</b><small class="t">Interaction Designer</small></span><span class="hx-ring" style="--v:74"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg><b class="t">74</b></span><span class="hx-pill nw t">New</span></div></div>
+            </div></div>
+                  <div class="hx-specs" aria-hidden="true">
+                    <span class="hx-sp s1">24</span><span class="hx-sp s2">16</span><span class="hx-sp s3">r 12</span>
+                    <span class="hx-tag g1">Inter · 14/20</span><span class="hx-tag g2">--surface-2</span><span class="hx-tag g3">Ring · 36 · AA 7.4:1</span>
+                    <span class="hx-cols"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="hx-ai" aria-hidden="true">
+                    <div class="hx-explain"><p class="k">Why Priya ranks first</p>
+                      <ul><li><i></i>Matches 5 of 6 must-have skills</li><li><i></i>6 years in fintech product design</li><li><i></i>Portfolio scored by 2 reviewers</li></ul>
+                      <p class="src">Sources: résumé · assessment · interview notes</p>
+                      <div class="b"><span>Review</span><span class="pri">Approve</span></div></div>
+                    <div class="hx-prompt"><span class="spark">✦</span><span data-hx-type></span><i class="caret"></i></div>
+                  </div>
+                  <div class="hx-cur c1" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5.5 14 2-6 6-2z"/></svg><span>Ilayanila</span></div>
+                  <div class="hx-cur c2" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5.5 14 2-6 6-2z"/></svg><span>Claude</span></div>
+                </div>
+                <div class="hx-handle" data-hx-handle role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-i18n-aria="Drag to compare the wireframe with the shipped screen" aria-label="Drag to compare the wireframe with the shipped screen">
+                  <span class="hx-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+                  <span class="hx-lab l" data-i18n="Wireframe">Wireframe</span><span class="hx-lab r" data-i18n="Shipped">Shipped</span>
+                </div>
+              </div>
+            </div>
+            <div class="hx-float f1" aria-hidden="true"><span class="ic ok">✓</span><span><b>WCAG 2.1 AA</b><small>Contrast 7.4 : 1</small></span></div>
+            <div class="hx-float f2" aria-hidden="true"><span class="ic star">★</span><span><b>PEAK Matrix Leader</b><small>Everest Group · 2026</small></span></div>
+            <div class="hx-float f3" aria-hidden="true"><span class="sw"><i></i><i></i><i></i><i></i></span><span><b>Design tokens</b><small>One system, 4 products</small></span></div>
+          </div>
+          <div class="hx-modes" role="tablist" data-i18n-aria="Demo mode" aria-label="Demo mode">
+            <button type="button" role="tab" data-mode="design" aria-selected="true"><span data-i18n="Design">Design</span><i></i></button>
+            <button type="button" role="tab" data-mode="systems" aria-selected="false"><span data-i18n="Systems">Systems</span><i></i></button>
+            <button type="button" role="tab" data-mode="ai" aria-selected="false"><span data-i18n="AI">AI</span><i></i></button>
+          </div>
         </div>
-        <p class="proof-label" data-i18n="Primary UX skills">Primary UX skills</p>
-        <div class="proof" data-proof></div>
       </section>
 
       <div class="logo-rail" data-i18n-aria="Design-Driven Business Outcomes" aria-label="Design-Driven Business Outcomes">
@@ -183,11 +234,12 @@
       </div>
     </div>
 
-    <script defer src="./i18n.js?v=skm1"></script>
+    <script defer src="./i18n.js?v=hx1"></script>
     <script defer src="./content.js?v=rw3"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script defer src="./main.js?v=skm1"></script>
+    <script defer src="./main.js?v=hx1"></script>
+    <script defer src="./hero.js?v=1"></script>
   </body>
 </html>

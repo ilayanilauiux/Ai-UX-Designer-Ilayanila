@@ -749,7 +749,7 @@ function renderHome() {
   $("[data-badges]").innerHTML = P.badges
     .map((b) => `<span class="badge">${esc(tr(b))}</span>`)
     .join("");
-  $("[data-proof]").innerHTML = P.primarySkills
+  if ($("[data-proof]")) $("[data-proof]").innerHTML = P.primarySkills
     .map((skill) => `<span class="proof-chip">${esc(tr(skill))}</span>`)
     .join("");
   const logos = [...P.deliverables, ...P.deliverables];
