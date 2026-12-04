@@ -628,6 +628,112 @@ function bindCardFx() {
   });
 }
 
+/* ---------- Skills: interactive skill map (constellation + detail panel) ---------- */
+const SKILL_META = [
+  { c: "#00ff87", l: "#046338", d: "Structure first: information architecture and flows, then responsive, high-fidelity interfaces." },
+  { c: "#60a5fa", l: "#1d4ed8", d: "Research, audits and testing that decide what gets built, and why." },
+  { c: "#a78bfa", l: "#6d28d9", d: "Scalable design systems with accessibility (WCAG 2.1) built in from the start." },
+  { c: "#fbbf24", l: "#92400e", d: "Leading designers, mentoring, and running reviews with product and engineering." },
+  { c: "#22d3ee", l: "#0e7490", d: "Prototyping with Claude and Cursor, and designing AI that people can trust." },
+  { c: "#fb7185", l: "#be123c", d: "The everyday toolkit, from Figma to motion and delivery." },
+];
+function renderSkillMap(ICONS) {
+  const host = $("[data-skills]");
+  if (!host) return;
+  if (window.__skmTimer) clearInterval(window.__skmTimer);
+  const G = P.skills;
+  const total = G.reduce((n, g) => n + g.items.length, 0);
+  const tools = (G.find((g) => g.group === "Tools") || { items: [] }).items.length;
+  const pad = (n) => String(n).padStart(2, "0");
+  const icon = (g) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.group] || ICONS.Tools}</svg>`;
+  const C = 300, R = 168, r = 82;
+  const pt = (cx, cy, rad, deg) => [cx + rad * Math.cos((deg * Math.PI) / 180), cy + rad * Math.sin((deg * Math.PI) / 180)];
+  let svg = `<circle class="skm-orbit o1" cx="${C}" cy="${C}" r="${R}"/><circle class="skm-orbit o2" cx="${C}" cy="${C}" r="${R + r + 14}"/>`;
+  G.forEach((g, i) => {
+    const a = -90 + i * (360 / G.length);
+    const [gx, gy] = pt(C, C, R, a);
+    const n = g.items.length, spread = 150;
+    let items = "";
+    g.items.forEach((it, k) => {
+      const ia = a - spread / 2 + (n === 1 ? spread / 2 : (spread * k) / (n - 1));
+      const [ix, iy] = pt(gx, gy, r, ia);
+      items += `<line class="skm-l2" x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}"/><circle class="skm-dot" data-k="${k}" cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="5.5"><title>${esc(tr(it))}</title></circle>`;
+    });
+    svg += `<g class="skm-g" data-i="${i}" style="--c:${SKILL_META[i % 6].c};--cl:${SKILL_META[i % 6].l}">
+      <line class="skm-l1" x1="${C}" y1="${C}" x2="${gx.toFixed(1)}" y2="${gy.toFixed(1)}"/>${items}
+      <g class="skm-node" transform="translate(${gx.toFixed(1)} ${gy.toFixed(1)})" tabindex="-1" aria-hidden="true"><circle r="27"/><g transform="translate(-11 -11) scale(.92)">${(ICONS[g.group] || ICONS.Tools).replace(/<path/g, '<path class="skm-ip"').replace(/<circle/g, '<circle class="skm-ip"').replace(/<rect/g, '<rect class="skm-ip"')}</g></g></g>`;
+  });
+  svg += `<g class="skm-core"><circle cx="${C}" cy="${C}" r="64"/><text class="skm-cn" x="${C}" y="${C + 10}" text-anchor="middle">${pad(total)}</text><text class="skm-cl" x="${C}" y="${C + 34}" text-anchor="middle">${esc(tr("skills"))}</text></g>`;
+  host.className = "skm";
+  host.innerHTML = `
+    <div class="skm-stats">
+      <div><b data-skm-count="${total}">${total}</b><span>${esc(tr("skills"))}</span></div>
+      <div><b data-skm-count="${G.length}">${pad(G.length)}</b><span>${esc(tr("disciplines"))}</span></div>
+      <div><b data-skm-count="${tools}">${pad(tools)}</b><span>${esc(tr("tools in daily use"))}</span></div>
+      <div><b>2.1</b><span>${esc(tr("WCAG baseline"))}</span></div>
+    </div>
+    <div class="skm-tabs" role="tablist" aria-label="${esc(tr("Skill disciplines"))}">
+      ${G.map((g, i) => `<button type="button" role="tab" id="skm-t${i}" aria-controls="skm-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}" style="--c:${SKILL_META[i % 6].c};--cl:${SKILL_META[i % 6].l}"><span class="skm-ti">${icon(g)}</span><span class="skm-tn">${esc(tr(g.group))}</span><span class="skm-tc">${pad(g.items.length)}</span><i class="skm-prog"></i></button>`).join("")}
+    </div>
+    <div class="skm-body">
+      <figure class="skm-map" aria-hidden="true"><svg viewBox="0 0 600 600">${svg}</svg></figure>
+      <div class="skm-panel" id="skm-panel" role="tabpanel" aria-live="polite"></div>
+    </div>`;
+  const tabs = [...host.querySelectorAll(".skm-tabs button")];
+  const groups = [...host.querySelectorAll(".skm-g")];
+  const panel = host.querySelector(".skm-panel");
+  const core = host.querySelector(".skm-cn"), coreL = host.querySelector(".skm-cl");
+  let cur = 0, auto = true;
+  const select = (i, user) => {
+    cur = (i + G.length) % G.length;
+    const g = G[cur], meta = SKILL_META[cur % 6];
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
+    groups.forEach((el, k) => el.classList.toggle("on", k === cur));
+    host.style.setProperty("--c", meta.c); host.style.setProperty("--cl", meta.l);
+    core.textContent = pad(g.items.length); coreL.textContent = tr("skills");
+    panel.setAttribute("aria-labelledby", "skm-t" + cur);
+    panel.innerHTML = `
+      <div class="skm-ph"><span class="skm-pic">${icon(g)}</span><div><p class="skm-k">${pad(cur + 1)} / ${pad(G.length)}</p><h3>${esc(tr(g.group))}</h3></div></div>
+      <p class="skm-desc">${esc(tr(meta.d))}</p>
+      <ul class="skm-chips">${g.items.map((it, k) => `<li data-k="${k}" style="--d:${k}"><i></i>${esc(tr(it))}</li>`).join("")}</ul>
+      <div class="skm-nav"><button type="button" data-step="-1" aria-label="${esc(tr("Previous"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><span>${esc(tr("Explore a discipline"))}</span><button type="button" data-step="1" aria-label="${esc(tr("Next"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+    if (user) stop();
+    host.classList.remove("cycle"); void host.offsetWidth; if (auto) host.classList.add("cycle");
+  };
+  const stop = () => { auto = false; host.classList.remove("cycle"); clearInterval(window.__skmTimer); };
+  host.querySelector(".skm-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(+b.dataset.i, true); });
+  host.querySelector(".skm-tabs").addEventListener("keydown", (e) => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (e.key === "Home" || e.key === "End" || d) { e.preventDefault(); const n = e.key === "Home" ? 0 : e.key === "End" ? G.length - 1 : cur + d; select(n, true); tabs[cur].focus(); }
+  });
+  host.querySelector(".skm-map").addEventListener("click", (e) => { const g = e.target.closest(".skm-g"); if (g) select(+g.dataset.i, true); });
+  panel.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) select(cur + +b.dataset.step, true); });
+  const hl = (k) => { const on = groups[cur]; on.querySelectorAll(".skm-dot").forEach((d) => d.classList.toggle("hl", d.dataset.k === k)); };
+  panel.addEventListener("pointerover", (e) => { const li = e.target.closest("li[data-k]"); hl(li ? li.dataset.k : null); });
+  panel.addEventListener("pointerleave", () => hl(null));
+  host.addEventListener("pointerenter", () => { if (auto) { clearInterval(window.__skmTimer); host.classList.add("paused"); } });
+  host.addEventListener("pointerleave", () => { host.classList.remove("paused"); if (auto) run(); });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const run = () => { clearInterval(window.__skmTimer); if (!auto || reduce) return; window.__skmTimer = setInterval(() => select(cur + 1), 5200); };
+  if (reduce) auto = false;
+  select(0);
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((en) => {
+      en.forEach((x) => {
+        if (x.isIntersecting) {
+          host.classList.add("in");
+          host.querySelectorAll("[data-skm-count]").forEach((b) => {
+            if (reduce || b._d) return; b._d = 1; const to = +b.dataset.skmCount, t0 = performance.now(), w = b.textContent.length;
+            (function f(t) { const p = Math.min(1, (t - t0) / 1000); b.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3)))).padStart(w, "0"); if (p < 1) requestAnimationFrame(f); })(t0);
+          });
+          if (auto) { host.classList.add("cycle"); run(); }
+        } else clearInterval(window.__skmTimer);
+      });
+    }, { threshold: 0.3 });
+    io.observe(host);
+  } else host.classList.add("in");
+}
+
 function renderHome() {
   if (!P) return;
   $("[data-availability]").textContent = tr(P.availability);
@@ -663,21 +769,7 @@ function renderHome() {
     "AI & workflow": '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4zM18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
     "Tools": '<path d="M14.5 6.5a4 4 0 0 0 4.9 4.9L21 13l-8 8-3-3 8-8zM4 20l5-5"/>',
   };
-  const SKILL_HUES = ["#00ff87", "#60a5fa", "#a78bfa", "#fbbf24", "#22d3ee", "#fb7185"];
-  $("[data-skills]").innerHTML = P.skills
-    .map(
-      (g, i) => `
-      <article class="skill" data-magnetic tabindex="0" style="--sk:${SKILL_HUES[i % SKILL_HUES.length]}">
-        <header class="sk-h">
-          <span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${SKILL_ICONS[g.group] || SKILL_ICONS.Tools}</svg></span>
-          <strong>${esc(tr(g.group))}</strong>
-          <span class="sk-n" aria-label="${g.items.length}"><b>${String(g.items.length).padStart(2, "0")}</b></span>
-        </header>
-        <div class="sk-bar" aria-hidden="true">${g.items.map(() => "<i></i>").join("")}</div>
-        <ul class="sk-chips">${g.items.map((item) => `<li>${esc(tr(item))}</li>`).join("")}</ul>
-      </article>`
-    )
-    .join("");
+  renderSkillMap(SKILL_ICONS);
   $("[data-experience]").innerHTML = P.experience
     .map(
       (job, i) => `

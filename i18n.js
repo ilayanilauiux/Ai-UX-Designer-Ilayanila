@@ -5,6 +5,20 @@
  */
 (function () {
   const de = {
+    "skills": "Skills",
+    "disciplines": "Disziplinen",
+    "tools in daily use": "Tools im täglichen Einsatz",
+    "WCAG baseline": "WCAG-Grundlage",
+    "Skill disciplines": "Kompetenzbereiche",
+    "Explore a discipline": "Bereich erkunden",
+    "Previous": "Zurück",
+    "Next": "Weiter",
+    "Structure first: information architecture and flows, then responsive, high-fidelity interfaces.": "Zuerst die Struktur: Informationsarchitektur und Abläufe, dann responsive, detailgetreue Oberflächen.",
+    "Research, audits and testing that decide what gets built, and why.": "Forschung, Audits und Tests, die entscheiden, was gebaut wird und warum.",
+    "Scalable design systems with accessibility (WCAG 2.1) built in from the start.": "Skalierbare Designsysteme mit Barrierefreiheit (WCAG 2.1) von Anfang an.",
+    "Leading designers, mentoring, and running reviews with product and engineering.": "Designer führen, mentoren und Reviews mit Produkt und Engineering leiten.",
+    "Prototyping with Claude and Cursor, and designing AI that people can trust.": "Prototyping mit Claude und Cursor und KI-Design, dem Menschen vertrauen können.",
+    "The everyday toolkit, from Figma to motion and delivery.": "Das tägliche Werkzeug, von Figma bis Motion und Übergabe.",
     Language: "Sprache",
     "Open menu": "Menü öffnen",
     "Close menu": "Menü schließen",
@@ -241,6 +255,20 @@
   };
 
   const ar = {
+    "skills": "مهارة",
+    "disciplines": "مجالات",
+    "tools in daily use": "أدوات للاستخدام اليومي",
+    "WCAG baseline": "أساس WCAG",
+    "Skill disciplines": "مجالات المهارات",
+    "Explore a discipline": "استكشف مجالًا",
+    "Previous": "السابق",
+    "Next": "التالي",
+    "Structure first: information architecture and flows, then responsive, high-fidelity interfaces.": "البنية أولًا: هندسة المعلومات والتدفقات، ثم واجهات متجاوبة عالية الدقة.",
+    "Research, audits and testing that decide what gets built, and why.": "أبحاث ومراجعات واختبارات تحدد ما يُبنى ولماذا.",
+    "Scalable design systems with accessibility (WCAG 2.1) built in from the start.": "أنظمة تصميم قابلة للتوسع مع إمكانية الوصول (WCAG 2.1) منذ البداية.",
+    "Leading designers, mentoring, and running reviews with product and engineering.": "قيادة المصممين وتوجيههم وإدارة المراجعات مع فرق المنتج والهندسة.",
+    "Prototyping with Claude and Cursor, and designing AI that people can trust.": "النمذجة الأولية باستخدام Claude وCursor، وتصميم ذكاء اصطناعي يثق به الناس.",
+    "The everyday toolkit, from Figma to motion and delivery.": "أدوات العمل اليومية، من Figma إلى الحركة والتسليم.",
     Language: "اللغة",
     "Open menu": "فتح القائمة",
     "Close menu": "إغلاق القائمة",
